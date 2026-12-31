@@ -32,21 +32,20 @@ No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScrip
 
 ## Instalación
 
-Necesitas [Node.js](https://nodejs.org) 20 o posterior.
-
-1. [Descarga Olivo en un ZIP](https://github.com/iturbides/olivo/archive/refs/heads/main.zip) y descomprímelo.
-2. Crea una carpeta para tu web, por ejemplo `mi-web`.
-3. Mueve dentro la carpeta descomprimida, `olivo-main`, y cámbiale el nombre a `olivo`.
-4. Abre una terminal en `mi-web`, no dentro de `olivo/`, y ejecuta:
+Necesitas [Node.js](https://nodejs.org) 20 o posterior y [Git](https://git-scm.com).
 
 ```
+git clone https://github.com/iturbides/olivo.git mi-web/olivo
+cd mi-web
 node olivo init
 node olivo serve
 ```
 
-Abre http://localhost:8080 y verás la web de ejemplo, que también explica cómo usar Olivo.
+Abre http://localhost:8080. Verás una web de ejemplo que también explica cómo usar Olivo. Ya es tu web: cambia los textos y el diseño.
 
-Olivo todavía no está en npm, así que de momento `npm install olivo` y `npx olivo` no funcionan.
+Olivo queda dentro de tu web, en la carpeta `olivo/`. Desde ese momento no necesitas conexión.
+
+Si vas a guardar tu web en su propio repositorio, borra antes la carpeta oculta `olivo/.git`. Si no, Git tratará `olivo/` como un repositorio aparte y no subirá su contenido.
 
 ## Modo de uso
 
@@ -54,10 +53,10 @@ Los comandos se ejecutan desde la carpeta de tu web:
 
 | Comando | Qué hace |
 | --- | --- |
-| `node olivo init` | Crea la web de ejemplo. No pisa nada que ya exista |
 | `node olivo serve` | Muestra la web en http://localhost:8080, con los borradores |
 | `node olivo serve 3000` | Lo mismo, en otro puerto |
 | `node olivo build` | Genera la web en `_dist/`, sin borradores |
+| `node olivo init` | Crea la web de ejemplo. No pisa nada que ya exista |
 
 Para escribir, deja `serve` en marcha, guarda tus cambios y recarga el navegador con F5.
 
@@ -120,16 +119,16 @@ Esto solo hace falta para cambiar el propio Olivo, no para hacer una web. Clona 
 
 ```
 git clone https://github.com/iturbides/olivo.git
-cd olivo/ejemplo
-node ../olivo-global.js serve
+cd olivo
+npm start
 ```
 
-Los cambios en `content/`, `templates/` y `public/` se ven al recargar. Si cambias `lib/`, para el servidor con Ctrl+C y arráncalo otra vez. Lo que cambies en `ejemplo/` es lo que recibirá quien ejecute `init`.
+`npm start` no instala nada, solo muestra la web de `ejemplo/` en http://localhost:8080. Los cambios en su `content/`, `templates/` y `public/` se ven al recargar. Si cambias `lib/`, para el servidor con Ctrl+C y arráncalo otra vez. Lo que cambies en `ejemplo/` es lo que recibirá quien empiece una web nueva.
 
-Antes de subir un cambio, ejecuta las pruebas desde la raíz del repositorio:
+Antes de subir un cambio, ejecuta las pruebas:
 
 ```
-node pruebas/probar.js
+npm test
 ```
 
 ## Licencia

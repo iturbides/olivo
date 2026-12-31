@@ -15,14 +15,20 @@
 
 ## Empezar una web
 
-Necesitas Node.js 20 o posterior y la carpeta `olivo/`. Si no la tienes, [descárgala en un ZIP](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), descomprímela y cámbiale el nombre de `olivo-main` a `olivo`. A partir de ahí no hace falta conexión:
+Necesitas Node.js 20 o posterior y Git.
 
-1. Crea una carpeta para tu web y pon dentro `olivo/`.
-2. Abre una terminal en la carpeta de la web, no dentro de `olivo/`.
-3. Ejecuta `node olivo init`. Crea `content/`, `templates/`, `public/` y `site.json` con una web de ejemplo.
-4. Ejecuta `node olivo serve` y abre http://localhost:8080.
+```
+git clone https://github.com/iturbides/olivo.git mi-web/olivo
+cd mi-web
+node olivo init
+node olivo serve
+```
 
-Si alguno de esos cuatro ya existe, `init` se detiene sin escribir nada, así que no puede pisar tu trabajo. Para volver a empezar con la web de ejemplo, bórralos antes.
+Abre http://localhost:8080. El primer comando crea la carpeta `mi-web` con Olivo dentro, y `init` añade una web de ejemplo. A partir de ahí no hace falta conexión. Puedes cambiar el nombre de `mi-web`, pero no el de la carpeta `olivo/`.
+
+Si vas a guardar tu web en su propio repositorio, borra antes la carpeta oculta `olivo/.git`. Si no, Git tratará `olivo/` como un repositorio aparte y no subirá su contenido.
+
+**Volver a crear la web de ejemplo.** Si solo tienes la carpeta `olivo/`, ejecuta `node olivo init` en la carpeta que la contiene. Crea `content/`, `templates/`, `public/` y `site.json`. Si alguno de los cuatro ya existe, se detiene sin escribir nada, así que no puede pisar tu trabajo.
 
 La web de ejemplo es también un manual: sus textos explican cómo se usa Olivo. Cuando quieras empezar la tuya, sigue [Cambiar el ejemplo por tu web](#cambiar-el-ejemplo-por-tu-web).
 
@@ -257,8 +263,8 @@ _dist/
 **Actualizar Olivo.** No hace falta hacerlo si todo va bien. Cuando quieras:
 
 1. Guarda una copia de tu web.
-2. [Descarga Olivo en un ZIP](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), descomprímelo y cambia el nombre de `olivo-main` a `olivo`.
-3. Borra tu carpeta `olivo/` y pon la nueva en su lugar. No las mezcles.
+2. Borra la carpeta `olivo/` de tu web.
+3. Desde la carpeta de tu web, ejecuta `git clone https://github.com/iturbides/olivo.git olivo`. Si tu web tiene su propio repositorio, borra después `olivo/.git`.
 4. Ejecuta `node olivo build` y revisa la web.
 
 Tus textos, plantillas y `site.json` no se tocan.
@@ -291,12 +297,11 @@ Si ves la palabra `undefined` en la web, una plantilla usa un campo que esa pág
 
 ## Una sola copia para varias webs
 
-Lo normal es que cada web lleve su copia. Si prefieres compartir una, borra la carpeta `olivo/` de esas webs, guarda una en un sitio fijo de tu ordenador e instala el comando desde ahí:
+Lo normal es que cada web lleve su copia. Si prefieres compartir una, borra la carpeta `olivo/` de esas webs y guarda una en un sitio fijo de tu ordenador. Desde la carpeta de cada web, ejecuta:
 
 ```
-npm install -g /ruta/a/olivo
-olivo-global build
-olivo-global serve
+node /ruta/a/olivo/olivo-global.js build
+node /ruta/a/olivo/olivo-global.js serve
 ```
 
 El comando es distinto a propósito, y se detiene si la web tiene su propia carpeta `olivo/`. Con la copia compartida, actualizar Olivo afecta a todas las webs que la usan.
