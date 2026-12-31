@@ -1,0 +1,16 @@
+{
+  "name": "olivo",
+  "version": "0.1.0",
+  "description": "Generador de sitios estáticos sencillo, sin dependencias y hecho para durar.",
+  "keywords": ["static-site-generator", "ssg", "markdown", "blog"],
+  "homepage": "https://olivossg.netlify.app",
+  "repository": { "type": "git", "url": "git+https://github.com/iturbides/olivo.git" },
+  "bugs": { "url": "https://github.com/iturbides/olivo/issues" },
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "olivo.js",
+  "bin": { "olivo-global": "olivo-global.js" },
+  "scripts": { "test": "node pruebas/probar.js" },
+  "files": ["GUIA.md", "olivo.js", "olivo-global.js", "lib/", "vendor/", "ejemplo/", "!ejemplo/_dist", "pruebas/"],
+  "engines": { "node": ">=20" }
+}
