@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSS y sitemap · Olivo</title>
+  <meta name="description" content="Dos archivos que Olivo crea si sabe la dirección de tu web.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/modo.js"></script>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="alternate" type="application/rss+xml" title="Olivo" href="/feed.xml">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img class="en-claro" src="/img/logo.svg" alt="" width="40" height="40">
+      <img class="en-oscuro" src="/img/logo-oscuro.svg" alt="" width="40" height="40">
+      Olivo
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/blog/" aria-current="true">Blog</a>
+      <a href="/guia/">Guía</a>
+      <a href="/sobre-esta-web/">Sobre esta web</a>
+    </nav>
+    <button class="modo" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"></button>
+  </header>
+  <main id="contenido">
+    
+    <h1>RSS y sitemap</h1>
+    <p class="datos"><time datetime="2026-12-21">21 de diciembre de 2026</time></p>
+    
+    <p>Al generar la web aparecen dos archivos más:</p>
+<ul>
+<li><code>feed.xml</code> lleva las veinte últimas páginas con fecha. Con él se puede seguir tu web desde un lector de RSS.</li>
+<li><code>sitemap.xml</code> es la lista de todas las páginas, para los buscadores.</li>
+</ul>
+<p>Los dos necesitan direcciones completas, así que solo se crean si <code>site.json</code> tiene <code>url</code>:</p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Olivo&quot;,
+  &quot;url&quot;: &quot;https://ejemplo.com&quot;
+}
+</code></pre>
+<p>Cambia <code>https://ejemplo.com</code> por tu dominio antes de publicar.</p>
+
+    <p class="etiquetas"><a href="/tags/publicar/">publicar</a></p>
+  </main>
+  <footer class="pie">
+    <span>Olivo</span>
+    <a href="/feed.xml">RSS</a>
+  </footer>
+</body>
+</html>

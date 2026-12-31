@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 64 64" role="img" aria-label="Olivo">
+<title>Olivo</title>
+<g transform="translate(23.5 40.5) rotate(20) scale(.98 1.08)"><path d="M0-20.5C9-20.5 15.5-11 15.5 1.5C15.5 13 9 20.5 0 20.5C-9 20.5-15.5 13-15.5 1.5C-15.5-11-9-20.5 0-20.5Z" fill="#a9c164"/><path d="M-9.5 2C-9.5-5.5-6.8-10.5-3.4-13" fill="none" stroke="#e3edc0" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M30.5 20C31 14.5 33 9 37 4.5" fill="none" stroke="#7c9a48" stroke-width="3" stroke-linecap="round"/><path d="M33.5 14.5C39 6.5 52 5.5 62.5 15.5C53 22.5 40 22.5 33.5 14.5Z" fill="#7c9a48"/>
+</svg>

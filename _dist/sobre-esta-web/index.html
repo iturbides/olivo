@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre esta web · Olivo</title>
+  <meta name="description" content="Cómo está hecha la web de ejemplo de Olivo.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/modo.js"></script>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="alternate" type="application/rss+xml" title="Olivo" href="/feed.xml">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img class="en-claro" src="/img/logo.svg" alt="" width="40" height="40">
+      <img class="en-oscuro" src="/img/logo-oscuro.svg" alt="" width="40" height="40">
+      Olivo
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/blog/">Blog</a>
+      <a href="/guia/">Guía</a>
+      <a href="/sobre-esta-web/" aria-current="true">Sobre esta web</a>
+    </nav>
+    <button class="modo" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"></button>
+  </header>
+  <main id="contenido">
+    <h1>Sobre esta web</h1>
+    <p>Esta es una página suelta: no pertenece al blog ni a la guía. Está en <code>content/sobre-esta-web.md</code> y sale en el menú porque sus datos llevan <code>menu: 3</code>.</p>
+<h2>De qué se compone</h2>
+<table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>content/</code></td>
+<td>Los textos: la portada, el blog, la guía y esta página</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Siete plantillas cortas, en JavaScript</td>
+</tr>
+<tr>
+<td><code>public/</code></td>
+<td>Una hoja de estilos, los dibujos y el botón de modo claro y oscuro</td>
+</tr>
+</tbody></table>
+<p>El resultado es HTML y CSS, sin fuentes que descargar ni cookies. El único JavaScript es el del botón que cambia entre modo claro y oscuro: un archivo corto, <code>public/js/modo.js</code>. Sin él, la web funciona igual y sigue el modo del sistema de cada visitante. Si no lo quieres, <a href="/guia/3-cambiar-el-diseno/">se quita en un momento</a>.</p>
+<h2>Por qué Olivo</h2>
+<p>Un olivo crece despacio, pide poco y puede vivir siglos. La idea es la misma: un generador pequeño, que viaja dentro de cada web y que no obliga a actualizar nada para seguir publicando.</p>
+
+  </main>
+  <footer class="pie">
+    <span>Olivo</span>
+    <a href="/feed.xml">RSS</a>
+  </footer>
+</body>
+</html>

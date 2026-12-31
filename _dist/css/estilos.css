@@ -1,0 +1,112 @@
+/* Los colores del modo claro */
+:root {
+  color-scheme: light;
+  --fondo: #fcfdf8;
+  --texto: #23271a;
+  --suave: #5f6750;
+  --linea: #d8dec6;
+  --acento: #55692a;
+  --relleno: #eef2e0;
+}
+
+/* Los colores del modo oscuro. Van dos veces, así que cámbialos en los dos sitios:
+   aquí, para cuando se elige con el botón (js/modo.js)... */
+:root[data-modo="oscuro"] {
+  color-scheme: dark;
+  --fondo: #171b10;
+  --texto: #e6ead9;
+  --suave: #a4ad90;
+  --linea: #39412a;
+  --acento: #b3ca70;
+  --relleno: #222818;
+}
+/* ...y aquí, para cuando el sistema del visitante está en oscuro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-modo="claro"]) {
+    color-scheme: dark;
+    --fondo: #171b10;
+    --texto: #e6ead9;
+    --suave: #a4ad90;
+    --linea: #39412a;
+    --acento: #b3ca70;
+    --relleno: #222818;
+  }
+}
+
+/* Lo que solo sale en un modo, como cada versión del logo */
+.en-oscuro, [data-modo="oscuro"] .en-claro { display: none; }
+[data-modo="oscuro"] .en-oscuro { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-modo="claro"]) .en-claro { display: none; }
+  :root:not([data-modo="claro"]) .en-oscuro { display: inline; }
+}
+
+/* Lo general */
+*, ::before { box-sizing: border-box; }
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+h1, h2, h3, .marca { font-family: Georgia, serif; line-height: 1.2; text-wrap: balance; }
+h1 { margin: 3rem 0 1rem; font-size: 2.25rem; }
+h2 { margin: 2.75rem 0 .75rem; font-size: 1.5rem; }
+h3 { margin: 2rem 0 .5rem; font-size: 1.2rem; }
+img { max-width: 100%; height: auto; }
+blockquote { margin: 1.5rem 0; padding: .1rem 1.25rem; background: var(--relleno); }
+code { font-size: .9em; }
+:not(pre) > code { padding: .1em .3em; background: var(--relleno); }
+pre { overflow-x: auto; padding: 1rem 1.25rem; background: var(--relleno); line-height: 1.5; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: .5rem 1.5rem .5rem 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--linea); }
+
+/* Cabecera, menú y pie */
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: .5rem; padding: .25rem .5rem; background: var(--fondo); }
+.cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding: 1.25rem 0; }
+.marca { display: flex; align-items: center; gap: .5rem; color: var(--texto); font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-left: auto; }
+.menu a { padding: .35rem 0; color: var(--texto); text-decoration: none; }
+.menu a:hover, .menu [aria-current] { color: var(--acento); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+/* El botón de modo: un círculo a medias. Sin JavaScript no sale, porque no haría nada */
+.modo { display: none; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; padding: .75rem; border: 0; background: none; color: inherit; cursor: pointer; }
+[data-modo] .modo { display: block; }
+.modo::before { content: ""; display: block; height: 100%; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.modo:hover { color: var(--acento); }
+@media (max-width: 36rem) {
+  .menu { order: 1; width: 100%; }
+}
+.pie { display: flex; justify-content: space-between; margin-top: 4rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--linea); color: var(--suave); font-size: .95rem; }
+
+/* Portada: es oscura siempre, por eso lleva sus propios colores */
+.portada { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: .5rem 0 2.5rem; padding: 2.5rem; background: #2c3a17; color: #f1f5e2; }
+.portada h1 { margin: 0 0 .5rem; font-size: clamp(2.25rem, 8vw, 3.25rem); line-height: 1.08; }
+.portada p { margin: 0; font-size: 1.25rem; }
+.portada img { flex: none; width: 32%; }
+@media (max-width: 36rem) {
+  .portada { flex-direction: column-reverse; align-items: flex-start; padding: 1.5rem; }
+  .portada img { width: 8rem; }
+}
+
+/* Listados y entradas */
+.lista { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.lista li { padding: 1.1rem 0; border-top: 1px solid var(--linea); }
+.lista a { font: bold 1.2rem/1.3 Georgia, serif; }
+.lista p { margin: .3rem 0; }
+time, .datos { color: var(--suave); font-size: .95rem; }
+.datos { margin: 0 0 2rem; }
+.borrador { padding: .1em .5em; background: var(--acento); color: var(--fondo); font-size: .85rem; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 2rem 0; }
+.etiquetas a { padding: .25rem .75rem; border: 1px solid var(--linea); border-radius: 2rem; font-size: .95rem; text-decoration: none; }
+.etiquetas a:hover { border-color: var(--acento); }
+.etiquetas [aria-current] { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+.paginacion { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.paginacion span { color: var(--suave); }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1. Empezar · Olivo</title>
+  <meta name="description" content="Crear la web de ejemplo y verla en tu ordenador.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/modo.js"></script>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="alternate" type="application/rss+xml" title="Olivo" href="/feed.xml">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img class="en-claro" src="/img/logo.svg" alt="" width="40" height="40">
+      <img class="en-oscuro" src="/img/logo-oscuro.svg" alt="" width="40" height="40">
+      Olivo
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/blog/">Blog</a>
+      <a href="/guia/" aria-current="true">Guía</a>
+      <a href="/sobre-esta-web/">Sobre esta web</a>
+    </nav>
+    <button class="modo" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"></button>
+  </header>
+  <main id="contenido">
+    <h1>1. Empezar</h1>
+    
+    <p>Necesitas <a href="https://nodejs.org">Node.js</a> 20 o posterior y la carpeta <code>olivo/</code>. No hace falta conexión.</p>
+<ol>
+<li>Crea una carpeta para tu web y pon dentro <code>olivo/</code>.</li>
+<li>Abre una terminal en la carpeta de la web, no dentro de <code>olivo/</code>.</li>
+<li>Ejecuta <code>node olivo init</code> para crear esta web de ejemplo.</li>
+<li>Ejecuta <code>node olivo serve</code> y abre <code>http://localhost:8080</code>.</li>
+</ol>
+<p>Deja <code>serve</code> en marcha mientras trabajas. Cuando cambies algo, guarda y recarga el navegador con F5. Para pararlo, pulsa Ctrl+C.</p>
+<h2>Qué hay en la carpeta</h2>
+<pre><code>mi-web/
+├── site.json      el título, la dirección y poco más
+├── content/       tus textos, en Markdown
+├── templates/     las plantillas, en JavaScript
+├── public/        CSS, imágenes y demás archivos
+├── olivo/         Olivo, no hace falta tocarlo
+└── _dist/         la web generada, aparece al publicar
+</code></pre>
+
+    <nav class="paginacion" aria-label="Pasos de la guía">
+      <span></span>
+      <a href="/guia/2-hacerla-tuya/" rel="next">Siguiente: 2. Hacerla tuya</a>
+    </nav>
+  </main>
+  <footer class="pie">
+    <span>Olivo</span>
+    <a href="/feed.xml">RSS</a>
+  </footer>
+</body>
+</html>

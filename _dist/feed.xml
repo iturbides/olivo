@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Olivo</title>
+    <link>https://ejemplo.com/</link>
+    <description>Un generador de sitios estáticos sencillo y hecho para durar.</description>
+    <atom:link href="https://ejemplo.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>RSS y sitemap</title>
+      <link>https://ejemplo.com/blog/rss-y-sitemap/</link>
+      <guid>https://ejemplo.com/blog/rss-y-sitemap/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Dos archivos que Olivo crea si sabe la dirección de tu web.</description>
+    </item>
+    <item>
+      <title>Cambiar los colores</title>
+      <link>https://ejemplo.com/blog/cambiar-los-colores/</link>
+      <guid>https://ejemplo.com/blog/cambiar-los-colores/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Seis colores, cada uno con su versión clara y su versión oscura.</description>
+    </item>
+    <item>
+      <title>Crear una plantilla</title>
+      <link>https://ejemplo.com/blog/crear-una-plantilla/</link>
+      <guid>https://ejemplo.com/blog/crear-una-plantilla/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Una función de JavaScript que recibe datos y devuelve HTML.</description>
+    </item>
+    <item>
+      <title>Algo más que un blog</title>
+      <link>https://ejemplo.com/blog/algo-mas-que-un-blog/</link>
+      <guid>https://ejemplo.com/blog/algo-mas-que-un-blog/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Cualquier carpeta de content puede ser una colección.</description>
+    </item>
+    <item>
+      <title>Listados y paginación</title>
+      <link>https://ejemplo.com/blog/listados-y-paginacion/</link>
+      <guid>https://ejemplo.com/blog/listados-y-paginacion/</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Qué pasa cuando el blog crece.</description>
+    </item>
+    <item>
+      <title>Usar etiquetas</title>
+      <link>https://ejemplo.com/blog/usar-etiquetas/</link>
+      <guid>https://ejemplo.com/blog/usar-etiquetas/</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Agrupar entradas por temas sin crear nada más.</description>
+    </item>
+    <item>
+      <title>Guardar un borrador</title>
+      <link>https://ejemplo.com/blog/guardar-un-borrador/</link>
+      <guid>https://ejemplo.com/blog/guardar-un-borrador/</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Escribir con calma sin publicar antes de tiempo.</description>
+    </item>
+    <item>
+      <title>Tablas y código</title>
+      <link>https://ejemplo.com/blog/tablas-y-codigo/</link>
+      <guid>https://ejemplo.com/blog/tablas-y-codigo/</guid>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Dos cosas que Markdown también sabe hacer.</description>
+    </item>
+    <item>
+      <title>Poner imágenes</title>
+      <link>https://ejemplo.com/blog/poner-imagenes/</link>
+      <guid>https://ejemplo.com/blog/poner-imagenes/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Las imágenes van en public y se enlazan desde el texto.</description>
+    </item>
+    <item>
+      <title>Escribir en Markdown</title>
+      <link>https://ejemplo.com/blog/escribir-en-markdown/</link>
+      <guid>https://ejemplo.com/blog/escribir-en-markdown/</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Negritas, enlaces, listas y títulos, sin escribir HTML.</description>
+    </item>
+    <item>
+      <title>Crear una entrada</title>
+      <link>https://ejemplo.com/blog/crear-una-entrada/</link>
+      <guid>https://ejemplo.com/blog/crear-una-entrada/</guid>
+      <pubDate>Mon, 12 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Un archivo nuevo en content/blog y cuatro líneas de datos.</description>
+    </item>
+    <item>
+      <title>Hola, Olivo</title>
+      <link>https://ejemplo.com/blog/hola-olivo/</link>
+      <guid>https://ejemplo.com/blog/hola-olivo/</guid>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Qué es un generador de sitios estáticos y para qué sirve este.</description>
+    </item>
+  </channel>
+</rss>

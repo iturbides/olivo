@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olivo</title>
+  <meta name="description" content="Generador de sitios estáticos">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/modo.js"></script>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="alternate" type="application/rss+xml" title="Olivo" href="/feed.xml">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img class="en-claro" src="/img/logo.svg" alt="" width="40" height="40">
+      <img class="en-oscuro" src="/img/logo-oscuro.svg" alt="" width="40" height="40">
+      Olivo
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/blog/">Blog</a>
+      <a href="/guia/">Guía</a>
+      <a href="/sobre-esta-web/">Sobre esta web</a>
+    </nav>
+    <button class="modo" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"></button>
+  </header>
+  <main id="contenido">
+    
+    <div class="portada">
+      <div>
+        <h1>Olivo</h1>
+        <p>Generador de sitios estáticos</p>
+      </div>
+      <img src="/img/logo-oscuro.svg" alt="" width="260" height="260">
+    </div>
+    
+    <p>Webs sencillas, hechas para durar. Olivo convierte archivos de texto en una web, no instala nada más y solo se actualiza cuando hace falta.</p>
+<p>Esta web es a la vez el ejemplo y el manual: está hecha con Olivo y explica cómo se usa. Todo lo que lees son archivos de la carpeta <code>content/</code>. Esta portada, por ejemplo, es <code>content/index.md</code>, y la frase del recuadro es su <code>description</code>.</p>
+<p>Si acabas de llegar, empieza por <a href="/guia/">la guía</a>.</p>
+
+    <h2>Últimas entradas</h2>
+    <ul class="lista">
+      
+      <li>
+        <a href="/blog/rss-y-sitemap/">RSS y sitemap</a>
+        
+        <p>Dos archivos que Olivo crea si sabe la dirección de tu web.</p>
+        <time datetime="2026-12-21">21 de diciembre de 2026</time>
+      </li>
+      <li>
+        <a href="/blog/cambiar-los-colores/">Cambiar los colores</a>
+        
+        <p>Seis colores, cada uno con su versión clara y su versión oscura.</p>
+        <time datetime="2026-12-14">14 de diciembre de 2026</time>
+      </li>
+      <li>
+        <a href="/blog/crear-una-plantilla/">Crear una plantilla</a>
+        
+        <p>Una función de JavaScript que recibe datos y devuelve HTML.</p>
+        <time datetime="2026-12-07">7 de diciembre de 2026</time>
+      </li>
+    </ul>
+    <h2>Guía</h2>
+    <ul class="lista">
+      
+      <li>
+        <a href="/guia/1-empezar/">1. Empezar</a>
+        
+        <p>Crear la web de ejemplo y verla en tu ordenador.</p>
+        
+      </li>
+      <li>
+        <a href="/guia/2-hacerla-tuya/">2. Hacerla tuya</a>
+        
+        <p>Vaciar los textos de ejemplo y poner los tuyos.</p>
+        
+      </li>
+      <li>
+        <a href="/guia/3-cambiar-el-diseno/">3. Cambiar el diseño</a>
+        
+        <p>Dónde están los colores, el menú y las plantillas.</p>
+        
+      </li>
+      <li>
+        <a href="/guia/4-publicar/">4. Publicar</a>
+        
+        <p>Generar la web y subirla a un hosting.</p>
+        
+      </li>
+      <li>
+        <a href="/guia/5-guardar-y-actualizar/">5. Guardar y actualizar</a>
+        
+        <p>Qué copiar para poder generar la web dentro de muchos años.</p>
+        
+      </li>
+    </ul>
+  </main>
+  <footer class="pie">
+    <span>Olivo</span>
+    <a href="/feed.xml">RSS</a>
+  </footer>
+</body>
+</html>

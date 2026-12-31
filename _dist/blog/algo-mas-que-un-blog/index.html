@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algo más que un blog · Olivo</title>
+  <meta name="description" content="Cualquier carpeta de content puede ser una colección.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/js/modo.js"></script>
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="alternate" type="application/rss+xml" title="Olivo" href="/feed.xml">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="/">
+      <img class="en-claro" src="/img/logo.svg" alt="" width="40" height="40">
+      <img class="en-oscuro" src="/img/logo-oscuro.svg" alt="" width="40" height="40">
+      Olivo
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/blog/" aria-current="true">Blog</a>
+      <a href="/guia/">Guía</a>
+      <a href="/sobre-esta-web/">Sobre esta web</a>
+    </nav>
+    <button class="modo" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"></button>
+  </header>
+  <main id="contenido">
+    
+    <h1>Algo más que un blog</h1>
+    <p class="datos"><time datetime="2026-11-30">30 de noviembre de 2026</time></p>
+    
+    <p>Para Olivo, el blog no es especial. Es una carpeta dentro de <code>content/</code>, y cualquier otra carpeta funciona igual. <a href="/guia/">La guía</a> de esta web es la segunda.</p>
+<p>Para tener una de proyectos:</p>
+<ol>
+<li>Crea <code>content/proyectos/index.md</code> con un <code>title</code>. Es el listado, en <code>/proyectos/</code>.</li>
+<li>Añade dentro un archivo <code>.md</code> por proyecto.</li>
+<li>Pon <code>menu: 4</code> en los datos de <code>index.md</code> si quieres que salga en el menú.</li>
+</ol>
+<h2>El orden</h2>
+<p>Con fecha, primero va lo más nuevo. Sin fecha, se sigue el orden de las direcciones. Por eso los archivos de la guía empiezan por un número: <code>1-empezar.md</code>, <code>2-hacerla-tuya.md</code>. Si van a ser diez o más, empieza por <code>01</code>.</p>
+
+    <p class="etiquetas"><a href="/tags/organizacion/">organización</a></p>
+  </main>
+  <footer class="pie">
+    <span>Olivo</span>
+    <a href="/feed.xml">RSS</a>
+  </footer>
+</body>
+</html>
