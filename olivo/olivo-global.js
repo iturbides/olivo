@@ -2,8 +2,8 @@
 'use strict';
 
 // Es el único comando que instala npm:
-//   olivo-global init [carpeta]   crea una web con su propia copia de Olivo
-//   olivo-global build | serve    usa una sola copia de Olivo para varias webs
+//   olivo-global init [carpeta] [empty]   crea una web con su propia copia de Olivo
+//   olivo-global build | serve            usa una sola copia de Olivo para varias webs
 // Si la web ya lleva su copia, build y serve se detienen, para que nunca se
 // genere con una versión que no le corresponde.
 
@@ -14,11 +14,13 @@ const { iniciar } = require('./lib/iniciar.js');
 const { describir } = require('./lib/generar.js');
 
 const web = process.cwd();
-const [orden, carpeta] = process.argv.slice(2);
+const [orden, ...resto] = process.argv.slice(2);
+const vacia = resto[resto.length - 1] === 'empty';
+const carpeta = (vacia ? resto.slice(0, -1) : resto)[0];
 
 if (orden === 'init') {
   try {
-    iniciar(path.resolve(web, carpeta || '.'), { copiarOlivo: true });
+    iniciar(path.resolve(web, carpeta || '.'), { copiarOlivo: true, vacia });
     console.log('Tu web está lista, con su propia copia de Olivo. Ahora:\n' +
       (carpeta ? '  cd ' + carpeta + '\n' : '') + '  node olivo serve');
   } catch (error) {

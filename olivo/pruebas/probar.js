@@ -109,6 +109,21 @@ async function probar(temporal) {
   comprobarEnlaces(propia);
   assert.match(propia.get('index.html'), /<a href="\/blog\/">Mi blog<\/a>/);
   for (const html of propia.values()) assert(typeof html !== 'string' || !html.includes('undefined'));
+
+  // init empty: lo mínimo también funciona, y admite un blog con etiquetas y paginación.
+  const vacia = path.join(temporal, 'vacia');
+  iniciar(vacia, { copiarOlivo: false, vacia: true });
+  await construir(vacia);
+  fs.mkdirSync(path.join(vacia, 'content/blog'));
+  fs.writeFileSync(path.join(vacia, 'content/blog/index.md'), '---\ntitle: Blog\n---\n');
+  for (let n = 1; n <= 11; n++) {
+    fs.writeFileSync(path.join(vacia, 'content/blog/' + n + '.md'), '---\ntitle: Entrada ' + n + '\ntags: pan\n---\n');
+  }
+  const conBlog = (await generar(vacia)).salida;
+  assert(conBlog.has('blog/page/2/index.html') && conBlog.has('tags/pan/page/2/index.html'));
+  comprobarEnlaces(conBlog);
+  for (const html of conBlog.values()) assert(typeof html !== 'string' || !html.includes('undefined'));
+
   const ocupada = path.join(temporal, 'ocupada');
   fs.mkdirSync(path.join(ocupada, 'public'), { recursive: true });
   assert.throws(() => iniciar(ocupada, { copiarOlivo: false }), /ya existe: public/);

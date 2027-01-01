@@ -34,6 +34,8 @@
     "vendor/",
     "ejemplo/",
     "!ejemplo/_dist",
+    "vacia/",
+    "!vacia/_dist",
     "pruebas/"
   ],
   "engines": {

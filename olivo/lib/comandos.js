@@ -13,7 +13,7 @@ async function principal(web, [orden, puerto = '8080'], comando) {
     } else if (orden === 'serve' && /^\d{1,5}$/.test(puerto) && Number(puerto) < 65536) {
       await servir(web, Number(puerto));
     } else {
-      console.log('Uso:\n' + (comando === 'node olivo' ? '  node olivo init            crea una web de ejemplo\n' : '') + '  ' + comando + ' build           genera la web en _dist\n  ' +
+      console.log('Uso:\n' + (comando === 'node olivo' ? '  node olivo init            crea una web de ejemplo\n  node olivo init empty      crea una web vacía, con lo mínimo para empezar\n' : '') + '  ' + comando + ' build           genera la web en _dist\n  ' +
         comando + ' serve [puerto]  la muestra en http://localhost:8080; recarga con F5 para ver los cambios');
       if (orden) process.exitCode = 1;
     }

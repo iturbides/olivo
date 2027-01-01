@@ -15,22 +15,62 @@
 
 ## Empezar una web
 
-Necesitas Node.js 20 o posterior y Git.
+Necesitas Node.js 20 o posterior y la carpeta `olivo/`, que está dentro de la [descarga del repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip).
+
+1. Crea una carpeta vacía para tu proyecto, por ejemplo `mi-web`, y copia dentro la carpeta `olivo`.
+2. Abre una terminal en `mi-web`, no dentro de `olivo/`.
+3. Ejecuta `node olivo init` para tener una web de ejemplo, o `node olivo init empty` para una vacía.
+4. Ejecuta `node olivo serve` y abre http://localhost:8080.
+
+Puedes dar a `mi-web` el nombre que quieras, pero la carpeta `olivo/` debe llamarse así.
+
+Los dos `init` crean `content/`, `templates/`, `public/` y `site.json`. Si alguno de los cuatro ya existe, se detienen sin escribir nada, así que no pueden pisar tu trabajo.
+
+- **La web de ejemplo** es también un manual: sus textos explican cómo se usa Olivo. Cuando quieras empezar la tuya, sigue [Cambiar el ejemplo por tu web](#cambiar-el-ejemplo-por-tu-web).
+- **La web vacía** tiene una portada, las plantillas más cortas que funcionan y un CSS sin nada. Sirve para hacer tu propio diseño desde cero.
+
+### Crear los archivos a mano
+
+También puedes prescindir de `init`. Con estos cuatro archivos ya funciona:
+
+`site.json`
+
+```json
+{ "title": "Mi web" }
+```
+
+`content/index.md`
 
 ```
-git clone https://github.com/iturbides/olivo.git mi-web/olivo
-cd mi-web
-node olivo init
-node olivo serve
+---
+title: Inicio
+---
+
+El texto de la portada.
 ```
 
-Abre http://localhost:8080. El primer comando crea la carpeta `mi-web` con Olivo dentro, y `init` añade una web de ejemplo. A partir de ahí no hace falta conexión. Puedes cambiar el nombre de `mi-web`, pero no el de la carpeta `olivo/`.
+`templates/package.json`
 
-Si vas a guardar tu web en su propio repositorio, borra antes la carpeta oculta `olivo/.git`. Si no, Git tratará `olivo/` como un repositorio aparte y no subirá su contenido.
+```json
+{ "type": "module" }
+```
 
-**Volver a crear la web de ejemplo.** Si solo tienes la carpeta `olivo/`, ejecuta `node olivo init` en la carpeta que la contiene. Crea `content/`, `templates/`, `public/` y `site.json`. Si alguno de los cuatro ya existe, se detiene sin escribir nada, así que no puede pisar tu trabajo.
+`templates/page.js`
 
-La web de ejemplo es también un manual: sus textos explican cómo se usa Olivo. Cuando quieras empezar la tuya, sigue [Cambiar el ejemplo por tu web](#cambiar-el-ejemplo-por-tu-web).
+```js
+export default ({ title, content }) => `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>${title}</title>
+</head>
+<body>
+  ${content}
+</body>
+</html>`;
+```
+
+Cuando añadas una colección necesitarás `post.js` y `list.js`, y cuando uses etiquetas, `tag.js`. Están explicadas en [Plantillas](#plantillas). Si falta alguna, Olivo te dice cuál.
 
 ## Lo básico
 
@@ -39,6 +79,7 @@ Los comandos se ejecutan desde la carpeta de tu web, la que contiene `olivo/`:
 | Comando | Qué hace |
 | --- | --- |
 | `node olivo init` | Crea una web de ejemplo, si aún no hay ninguna |
+| `node olivo init empty` | Crea una web vacía, con lo mínimo, si aún no hay ninguna |
 | `node olivo serve` | Muestra la web en http://localhost:8080, con los borradores incluidos |
 | `node olivo serve 3000` | Lo mismo, en otro puerto |
 | `node olivo build` | Genera la web en `_dist/`, sin borradores |
@@ -46,6 +87,8 @@ Los comandos se ejecutan desde la carpeta de tu web, la que contiene `olivo/`:
 Para trabajar, deja `serve` en marcha, guarda tus cambios y recarga el navegador con F5. También verás así los archivos nuevos y los borrados. Se para con Ctrl+C. `serve` no toca `_dist/`: antes de publicar, ejecuta `build`.
 
 ## Qué hay en la carpeta
+
+Así queda con la web de ejemplo:
 
 ```
 mi-web/
@@ -207,7 +250,7 @@ Olivo elige la plantilla según el sitio de la página, salvo que indiques otra 
 | `list.js` | El listado de una colección |
 | `tag.js` | El listado de una etiqueta |
 
-`base.js` no es obligatoria para Olivo: es la parte común (cabecera, menú y pie) que las demás importan. El ejemplo trae además `home.js`, para la portada, y `guide.js`, para los pasos de la guía, que se piden con `template`.
+`base.js` no es obligatoria para Olivo: es la parte común que las demás importan. La web de ejemplo trae además `home.js`, para la portada, y `guide.js`, para los pasos de la guía, que se piden con `template`.
 
 Reciben los campos de la página y además:
 
@@ -263,8 +306,8 @@ _dist/
 **Actualizar Olivo.** No hace falta hacerlo si todo va bien. Cuando quieras:
 
 1. Guarda una copia de tu web.
-2. Borra la carpeta `olivo/` de tu web.
-3. Desde la carpeta de tu web, ejecuta `git clone https://github.com/iturbides/olivo.git olivo`. Si tu web tiene su propio repositorio, borra después `olivo/.git`.
+2. [Descarga el repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip) y descomprímelo.
+3. Borra la carpeta `olivo/` de tu web y copia la nueva en su lugar. No las mezcles.
 4. Ejecuta `node olivo build` y revisa la web.
 
 Tus textos, plantillas y `site.json` no se tocan.
@@ -280,6 +323,7 @@ Olivo dice qué archivo falla. Si un `build` falla al leer tus archivos o tus pl
 | `Cannot find module '.../olivo'` | No estás en la carpeta de tu web. Entra en ella con `cd` |
 | No sale nada al ejecutar el comando | Hay un `olivo.json` o un `olivo.js` junto a la carpeta `olivo/`. Cámbiale el nombre |
 | `no he creado nada, porque ... ya existe` | `init` no pisa lo que hay. Borra o mueve lo que indica, si no lo necesitas |
+| `no entiendo "init ..."` | Detrás de `init` solo puede ir `empty` |
 | `falta el bloque de datos` | El archivo debe empezar por `---`, sin nada delante |
 | `falta "title"` | Añade `title` a los datos |
 | `no entiendo esta línea de los datos` | Cada línea debe ser `campo: valor`, con un espacio tras los dos puntos |
