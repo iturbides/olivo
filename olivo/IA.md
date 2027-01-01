@@ -272,6 +272,8 @@ Hay dos formas de convertirla. Lo que se dice aquí se suma a las secciones ante
 
 Trabaja siempre en una carpeta nueva: los tres usan nombres que en Olivo significan otra cosa. Sobre todo, el `public/` de Hugo es la web ya generada, no los archivos fijos.
 
+La web generada puede guardar páginas antiguas, porque 11ty y Hugo no borran de ella lo que se ha quitado del proyecto. Si una página está en la web generada y no encuentras de dónde sale en el proyecto, no la conviertas sin más: enséñale la lista a la persona y pregúntale si quiere conservarlas.
+
 ### Dónde está cada cosa
 
 | | 11ty | Jekyll | Hugo | Olivo |
@@ -289,6 +291,7 @@ Toma las direcciones de la web generada, no las deduzcas. Si coinciden con las d
 ### Los textos
 
 - **Datos del principio.** Pásalos al formato de la sección 3, estén en YAML, TOML (entre `+++`), JSON o JavaScript. Una lista en varias líneas va en una sola: `tags: pan, cocina`. Un grupo de campos, como `author.name`, se separa: `authorName`. De la fecha, deja `AAAA-MM-DD`; si la web muestra la hora, guárdala en otro campo.
+- **Campos con HTML dentro.** En Olivo saldrían las etiquetas a la vista. Si un `title` es `Pan<br>de pueblo`, deja `title: Pan de pueblo`, que es lo que irá en el `<title>`, y reparte lo que se ve en la página en campos propios: `linea1: Pan` y `linea2: de pueblo`. La plantilla pone el `<br>` entre los dos.
 - **Datos heredados.** Busca los que no están en la página, sino en la configuración o en un archivo de la carpeta: `defaults` en Jekyll, `*.11tydata.js` en 11ty, `cascade` en Hugo.
 - **Código dentro del texto.** `{{ }}`, `{% %}` y `{{< >}}` no funcionan en Olivo: sustitúyelos por el resultado que tienen en la web generada. Los que están dentro de un ejemplo de código se quedan, pero quita el `{% raw %}` que los rodea.
 - **Lo que el Markdown de Olivo no hace.** Estas cosas saldrían distintas o a la vista. Copia en su lugar el HTML de la web generada, como dice la sección 3:
@@ -388,7 +391,7 @@ Acaba siempre con:
 
 Si puedes ejecutar Node.js 20 o posterior, [descarga Olivo](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), copia su carpeta `olivo/` junto a tu resultado, ejecuta `node olivo build` y compara `_dist/` con la web original. Si no puedes, repásalo leyendo, y di que no lo has ejecutado.
 
-- [ ] Hay una página por cada `.html` de la web original, con la misma dirección.
+- [ ] Hay una página por cada `.html` de la web original, con la misma dirección, salvo las antiguas que la persona haya descartado.
 - [ ] Cada página tiene el mismo texto que la original, entero.
 - [ ] Todos los enlaces internos empiezan por `/` y llevan a algo que existe.
 - [ ] En `content/`, los bloques HTML no tienen sangría ni líneas en blanco.
