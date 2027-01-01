@@ -355,7 +355,7 @@ Un RSS que no estaba en `/feed.xml` se conserva de la misma forma, para no perde
 
 ### Particularidades
 
-- **11ty.** La configuración es un programa: léela entera, porque los filtros, las colecciones y los plugins cambian el resultado. Si usa el plugin de imágenes, copia las ya optimizadas y su HTML de la web generada.
+- **11ty.** La configuración es un programa: léela entera, porque los filtros, las colecciones y los plugins cambian el resultado. Si usa el plugin de imágenes, copia las ya optimizadas y su HTML de la web generada. Allí `tags` sirve también para agrupar, como `tags: posts`, a veces escrito en un archivo de la carpeta. En Olivo agrupa la carpeta, y esa etiqueta crearía una página de más, `/tags/posts/`: quítala, y deja en `tags` solo las que tienen su propia página en la web generada.
 - **Jekyll.** La fecha y la dirección de una entrada salen del nombre, `2026-12-31-hola.md`, y por defecto la dirección es `/categoría/2026/12/31/hola.html`. Ponla en `url`. Si `_config.yml` tiene `theme`, las plantillas y el CSS no están en el proyecto: usa los de la web generada.
 - **Hugo.** `_index.md` es el listado de su carpeta: en Olivo, `index.md`. En cambio, `entrada/index.md` es una página normal: en Olivo, `entrada.md`. Las direcciones van en minúsculas aunque el archivo no. El menú puede estar en la configuración. Si usa un tema, pide la carpeta `themes/`. Las páginas de `aliases` solo redirigen: copia esos `.html` a `public/`.
 
