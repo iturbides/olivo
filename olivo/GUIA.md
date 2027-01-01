@@ -1,6 +1,7 @@
 # Guía de Olivo
 
 - [Empezar una web](#empezar-una-web)
+- [Convertir una web HTML con una IA](#convertir-una-web-html-con-una-ia)
 - [Lo básico](#lo-básico)
 - [Qué hay en la carpeta](#qué-hay-en-la-carpeta)
 - [Procedimientos](#procedimientos)
@@ -71,6 +72,28 @@ export default ({ title, content }) => `<!DOCTYPE html>
 ```
 
 Cuando añadas una colección necesitarás `post.js` y `list.js`, y cuando uses etiquetas, `tag.js`. Están explicadas en [Plantillas](#plantillas). Si falta alguna, Olivo te dice cuál.
+
+## Convertir una web HTML con una IA
+
+El archivo `olivo/IA.md` explica a una IA, como ChatGPT o Claude, cómo pasar una web HTML a Olivo sin cambiar sus textos, su diseño ni sus direcciones.
+
+1. Guarda una copia de tu web original.
+2. Crea una carpeta para el proyecto y copia dentro la carpeta `olivo`. No ejecutes `init`: los archivos los hará la IA.
+3. Dale a la IA los `.html` de tu web, el CSS y el JavaScript, y este mensaje:
+
+   > Convierte esta web a Olivo siguiendo las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
+
+   Si no puede abrir direcciones, adjúntale también `olivo/IA.md`.
+4. Pon lo que te devuelva junto a la carpeta `olivo/`: `content/`, `templates/`, `public/` y `site.json`.
+5. Copia a `public/` las imágenes y los demás archivos que te indique.
+6. Ejecuta `node olivo serve`, abre http://localhost:8080 y compara cada página con la original. Si sale un error, cópiaselo entero a la IA.
+
+Ten en cuenta que:
+
+- La IA puede equivocarse. Revisa sobre todo que no falte texto y que funcionen los enlaces.
+- Si tu web es grande, pídele que vaya por partes.
+- Lo que necesita un servidor, como un buscador propio o un formulario con PHP, no se convierte.
+- Las direcciones como `/contacto.html` se conservan. Las que acaban en `.php` o llevan `?` no, y la IA debe darte la lista.
 
 ## Lo básico
 

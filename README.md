@@ -27,6 +27,7 @@ Muchos generadores sacan versiones nuevas sin parar, y mantener una web al día 
 - Direcciones limpias, RSS y sitemap
 - Plantillas que son funciones de JavaScript
 - Servidor local para ver los cambios al recargar
+- Instrucciones para que una IA [convierta tu web HTML](#convertir-una-web-html-con-una-ia)
 
 No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScript.
 
@@ -59,6 +60,16 @@ node olivo serve
 ```
 
 Abre http://localhost:8080. Desde este momento no necesitas conexión: Olivo va dentro de tu proyecto.
+
+## Convertir una web HTML con una IA
+
+Si ya tienes una web en HTML, no hace falta que la pases a mano. Olivo trae unas [instrucciones escritas para una IA](https://github.com/iturbides/olivo/blob/main/olivo/IA.md), como ChatGPT o Claude. Dale los archivos de tu web y este mensaje:
+
+> Convierte esta web a Olivo siguiendo las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
+
+Te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/`, ejecuta `node olivo serve` y compara el resultado con tu web, porque una IA puede equivocarse. La [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-html-con-una-ia) lo explica paso a paso.
+
+Olivo no incluye ninguna IA ni la necesita para funcionar.
 
 ## Modo de uso
 
