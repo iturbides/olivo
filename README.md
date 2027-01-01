@@ -29,7 +29,7 @@ Muchos generadores sacan versiones nuevas sin parar, y mantener una web al día 
 - Servidor local para ver los cambios al recargar
 - Instrucciones para que una IA [convierta tu web](#convertir-una-web-con-una-ia), de HTML, 11ty, Jekyll o Hugo
 
-No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScript.
+No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScript. Lo que eches en falta se puede añadir con un [injerto](#injertos).
 
 ## Instalación
 
@@ -108,8 +108,10 @@ mi-web/
 │   ├── page.js          páginas sueltas
 │   ├── post.js          páginas de una colección, como un blog
 │   ├── list.js          listado de una colección
-│   └── tag.js           listado de una etiqueta
+│   ├── tag.js           listado de una etiqueta
+│   └── injertos.js      enlaza los injertos
 ├── public/            CSS, imágenes y demás, se copia tal cual
+│   └── injertos/        el CSS y el JavaScript de los injertos
 └── _dist/             la web generada, la crea Olivo
 ```
 
@@ -137,6 +139,14 @@ export default ({ title, content }) => `
   ${content}
 `;
 ```
+
+### Injertos
+
+A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web y que añaden una función. Son tuyos desde ese momento, no se actualizan solos y Olivo no depende de ellos.
+
+Su CSS y su JavaScript van en `public/injertos/`, y se enlazan solos en todas las páginas. Para quitar un injerto, borra sus archivos.
+
+En la web de Olivo hay un [buscador para descargar y los pasos para crear los tuyos](https://olivossg.netlify.app/injertos/).
 
 ### Publicar
 

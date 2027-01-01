@@ -97,6 +97,22 @@ async function probar(temporal) {
   comprobarEnlaces((await generar(nueva)).salida);
   comprobarEnlaces((await generar(nueva, { conBorradores: true })).salida);
 
+  // Un injerto se enlaza solo al copiarlo en public/injertos, y deja de estarlo al borrarlo.
+  const comprobarInjertos = async (raiz) => {
+    const carpeta = path.join(raiz, 'public/injertos');
+    const portada = async () => (await generar(raiz)).salida.get('index.html');
+    const antes = await portada();
+    assert.doesNotMatch(antes, /\/injertos\//);
+    fs.writeFileSync(path.join(carpeta, 'prueba.css'), '');
+    fs.writeFileSync(path.join(carpeta, 'prueba.js'), '');
+    const con = await portada();
+    assert.match(con, /<link rel="stylesheet" href="\/injertos\/prueba\.css">/);
+    assert.match(con, /<script src="\/injertos\/prueba\.js" defer><\/script>/);
+    fs.rmSync(carpeta, { recursive: true });
+    assert.strictEqual(await portada(), antes);
+  };
+  await comprobarInjertos(nueva);
+
   // El diseño de ejemplo no depende de sus textos: funciona al cambiarlos por otros.
   fs.rmSync(path.join(nueva, 'content'), { recursive: true });
   fs.mkdirSync(path.join(nueva, 'content/blog'), { recursive: true });
@@ -115,6 +131,7 @@ async function probar(temporal) {
   const vacia = path.join(temporal, 'vacia');
   iniciar(vacia, { vacia: true });
   await construir(vacia);
+  await comprobarInjertos(vacia);
   fs.mkdirSync(path.join(vacia, 'content/blog'));
   fs.writeFileSync(path.join(vacia, 'content/blog/index.md'), '---\ntitle: Blog\n---\n');
   for (let n = 1; n <= 11; n++) {

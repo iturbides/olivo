@@ -366,7 +366,7 @@ Olivo no tiene plugins. Usa el resultado que ya está en la web generada, y dile
 - CSS hecho con Sass, PostCSS o Tailwind, y JavaScript empaquetado: copia el archivo final. Conserva su nombre, aunque sea `main.30bbab.css`.
 - Imágenes en varios tamaños.
 - Datos descargados de otro sitio al generar la web: quedan fijos.
-- Buscadores que crean su índice al generar.
+- Buscadores que crean su índice al generar. Di a la persona que Olivo tiene uno para copiar, en https://olivossg.netlify.app/injertos/, y que puede ponerlo cuando la conversión esté comprobada.
 
 ## 9. Orden de trabajo
 

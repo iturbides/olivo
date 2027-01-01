@@ -138,6 +138,7 @@ mi-web/
 │   └── guia/            otra colección
 ├── templates/         tuyo: las plantillas, en JavaScript
 ├── public/            tuyo: CSS, imágenes y demás, se copia tal cual
+│   └── injertos/        el CSS y el JavaScript de los injertos
 ├── olivo/             de Olivo: no hace falta tocarlo
 └── _dist/             generado: se borra y se rehace en cada build
 ```
@@ -225,6 +226,30 @@ Se ordena de la fecha más nueva a la más antigua. Lo que no tiene `date` va al
 
 Pon `collection: blog` en los datos de `content/index.md`.
 
+### Poner un injerto
+
+A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web y que añaden una función. En la [web de Olivo](https://olivossg.netlify.app/injertos/) hay un buscador para descargar.
+
+1. Copia los archivos del injerto en tu web, cada uno en su carpeta. Su CSS y su JavaScript van en `public/injertos/`. Si necesita una plantilla o una página, van en `templates/` y `content/`.
+2. Recarga con F5. Todos los `.css` y `.js` de `public/injertos/` se enlazan solos en todas las páginas.
+
+Para quitarlo, borra esos archivos. Para crear uno, basta con guardar ahí un `.css` o un `.js`.
+
+De enlazarlos se encarga `templates/injertos.js`, que viene en las dos webs que crea `init`. Si la tuya es anterior a la versión 0.3.0, o la has hecho a mano:
+
+1. Copia `olivo/vacia/templates/injertos.js` en `templates/`.
+2. Añade esta línea al principio de `templates/base.js`, o de la plantilla que tenga tu `<head>`:
+
+```js
+import injertos from './injertos.js';
+```
+
+3. Y esta otra justo encima de `</head>`:
+
+```js
+${injertos()}
+```
+
 ### Crear una plantilla
 
 Crea `templates/portada.js`. Esta muestra las tres últimas entradas del blog:
@@ -286,7 +311,7 @@ Olivo elige la plantilla según el sitio de la página, salvo que indiques otra 
 | `list.js` | El listado de una colección |
 | `tag.js` | El listado de una etiqueta |
 
-`base.js` no es obligatoria para Olivo: es la parte común que las demás importan. La web de ejemplo trae además `home.js`, para la portada, y `guide.js`, para los pasos de la guía, que se piden con `template`.
+`base.js` no es obligatoria para Olivo: es la parte común que las demás importan. Tampoco lo es `injertos.js`, que enlaza los [injertos](#poner-un-injerto). La web de ejemplo trae además `home.js`, para la portada, y `guide.js`, para los pasos de la guía, que se piden con `template`.
 
 Reciben los campos de la página y además:
 
@@ -389,4 +414,4 @@ El comando es distinto a propósito, y se detiene si la web tiene su propia carp
 
 ## Qué no hace
 
-Plugins, temas instalables, procesado de imágenes, Sass ni empaquetado de JavaScript. Tampoco recarga el navegador solo. Cada función de más habría que mantenerla durante años.
+Plugins, temas instalables, procesado de imágenes, Sass ni empaquetado de JavaScript. Tampoco recarga el navegador solo. Cada función de más habría que mantenerla durante años. Lo que eches en falta se puede añadir a tu web con un [injerto](#poner-un-injerto).

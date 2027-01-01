@@ -17,3 +17,5 @@ Olivo lee tus textos, los mete en unas plantillas y guarda el resultado como arc
 ## Qué no hace
 
 Plugins, temas instalables, procesado de imágenes ni empaquetado de JavaScript. Cada función de más habría que mantenerla durante años.
+
+A un olivo no se le puede instalar un plugin, pero sí [poner un injerto](/guia/3-cambiar-el-diseno/). Así se añade, por ejemplo, un buscador.

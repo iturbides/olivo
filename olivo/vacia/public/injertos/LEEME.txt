@@ -1,0 +1,10 @@
+Aquí van los estilos y el JavaScript de los injertos.
+
+Un injerto son unos pocos archivos que añaden una función a tu web, como un
+buscador. Todos los .css y .js que pongas en esta carpeta se enlazan solos en
+todas las páginas. Para quitar un injerto, borra sus archivos.
+
+Injertos para descargar y cómo crear los tuyos:
+https://olivossg.netlify.app/injertos/
+
+Puedes borrar este archivo.

@@ -1,3 +1,5 @@
+import injertos from './injertos.js';
+
 // Cabecera, menú y pie comunes a todas las páginas.
 // "apertura" es lo que va antes del texto: el título, salvo que la plantilla ponga otra cosa.
 export default ({ site, pages, title, description, url, content, pagination, apertura }) => `<!DOCTYPE html>
@@ -11,6 +13,7 @@ export default ({ site, pages, title, description, url, content, pagination, ape
   <script src="/js/modo.js"></script>
   <link rel="stylesheet" href="/css/estilos.css">
   ${site.url ? `<link rel="alternate" type="application/rss+xml" title="${site.title}" href="/feed.xml">` : ''}
+  ${injertos()}
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
