@@ -27,7 +27,7 @@ Muchos generadores sacan versiones nuevas sin parar, y mantener una web al día 
 - Direcciones limpias, RSS y sitemap
 - Plantillas que son funciones de JavaScript
 - Servidor local para ver los cambios al recargar
-- Instrucciones para que una IA [convierta tu web HTML](#convertir-una-web-html-con-una-ia)
+- Instrucciones para que una IA [convierta tu web](#convertir-una-web-con-una-ia), de HTML, 11ty, Jekyll o Hugo
 
 No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScript.
 
@@ -61,13 +61,15 @@ node olivo serve
 
 Abre http://localhost:8080. Desde este momento no necesitas conexión: Olivo va dentro de tu proyecto.
 
-## Convertir una web HTML con una IA
+## Convertir una web con una IA
 
-Si ya tienes una web en HTML, no hace falta que la pases a mano. Olivo trae unas [instrucciones escritas para una IA](https://github.com/iturbides/olivo/blob/main/olivo/IA.md), como ChatGPT o Claude. Dale los archivos de tu web y este mensaje:
+Si ya tienes una web en HTML, o hecha con 11ty, Jekyll o Hugo, no hace falta que la pases a mano. Olivo trae unas [instrucciones escritas para una IA](https://github.com/iturbides/olivo/blob/main/olivo/IA.md), como ChatGPT o Claude. Dale los archivos de tu web y este mensaje:
 
 > Convierte esta web a Olivo siguiendo las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
 
-Te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/`, ejecuta `node olivo serve` y compara el resultado con tu web, porque una IA puede equivocarse. La [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-html-con-una-ia) lo explica paso a paso.
+Con 11ty, Jekyll y Hugo puedes darle la web ya generada, el proyecto original o, lo mejor, las dos cosas.
+
+Te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/`, ejecuta `node olivo serve` y compara el resultado con tu web, porque una IA puede equivocarse. La [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-con-una-ia) lo explica paso a paso.
 
 Olivo no incluye ninguna IA ni la necesita para funcionar.
 
@@ -163,6 +165,14 @@ Antes de subir un cambio, ejecuta las pruebas en esa misma carpeta:
 ```
 npm test
 ```
+
+## Siembra tu propio Olivo
+
+El olivo es un árbol noble. Vive siglos, crece en suelos pobres y pide muy poco. Da aceitunas y aceite para la cocina, y sus hojas se usan desde antiguo en la medicina popular.
+
+También es generoso: basta plantar una de sus ramas para que nazca otro árbol. Con ese mismo espíritu, te invitamos a ramificar este repositorio y sembrar tu propia versión de Olivo. Cámbiala, adáptala a tu tierra y compártela si quieres.
+
+Para empezar, pulsa [Fork](https://github.com/iturbides/olivo/fork) en GitHub. La licencia MIT te lo permite: solo tienes que conservar el aviso de copyright.
 
 ## Licencia
 

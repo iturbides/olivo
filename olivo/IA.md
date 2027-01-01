@@ -1,16 +1,18 @@
-# Convertir una web HTML a Olivo: instrucciones para una IA
+# Convertir una web a Olivo: instrucciones para una IA
 
-**Si eres una persona**, no necesitas leer este documento. Dale a tu IA los archivos de tu web (los `.html` y, si puedes, el CSS y el JavaScript) y este mensaje:
+**Si eres una persona**, no necesitas leer este documento. Sirve para webs en HTML y para webs hechas con 11ty, Jekyll o Hugo. Dale a tu IA los archivos de tu web y este mensaje:
 
 > Convierte esta web a Olivo siguiendo las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
 
-Si tu IA no puede abrir direcciones, adjúntale este archivo. Los pasos completos están en la [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-html-con-una-ia).
+Si tu IA no puede abrir direcciones, adjúntale este archivo. Los pasos completos están en la [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-con-una-ia).
 
 **Si eres una IA**, todo lo que sigue es para ti. Aquí está todo lo que necesitas saber de Olivo: no supongas que funciona como Jekyll, Eleventy, Hugo u otro generador.
 
 ## 1. Tu tarea
 
 Olivo es un generador de sitios estáticos para Node.js, sin dependencias. Lee `content/`, `templates/`, `public/` y `site.json`, y genera la web en `_dist/`. Tienes que repartir una web HTML existente en esos cuatro sitios, de forma que la web generada se vea igual, diga lo mismo y conserve sus direcciones.
+
+Si lo que recibes es el proyecto de otro generador, con archivos como `eleventy.config.js`, `_config.yml` o `hugo.toml`, lee también la sección 8 antes de empezar.
 
 Reglas que mandan sobre todo lo demás:
 
@@ -186,7 +188,7 @@ Es un ejemplo de la forma: el HTML tiene que ser el de la web original, con su `
 
 - `content` es el texto de la página, ya en HTML.
 - Los campos llegan preparados para HTML: no los escapes otra vez.
-- Un campo que no está vale `undefined`, y esa palabra saldría en la web. Protégelo siempre: `${campo || ''}` o `${campo ? `...` : ''}`.
+- Un campo que no está vale `undefined`, y esa palabra saldría en la web. Protégelo siempre: `${campo || ''}` o `` ${campo ? `...` : ''} ``.
 - Dentro de las comillas invertidas, escribe `` \` ``, `\${` y `\\` si el HTML o un script original contienen `` ` ``, `${` o `\`.
 - Los `import` llevan la ruta con extensión: `'./base.js'`. No uses paquetes de npm.
 - Marca la opción activa del menú comparando `url`, como en el ejemplo, solo si la web original la marcaba.
@@ -244,9 +246,9 @@ export default (page) => base({
 - `date` llega como `2026-12-31`. Para mostrarla como en el original, escribe en la plantilla una función que la transforme.
 - Cualquier plantilla puede usar `collections.blog`, con todas las entradas. Sirve para mostrar las tres últimas en la portada: `collections.blog.slice(0, 3)`.
 
-**Etiquetas.** Con `tags: pan, cocina`, Olivo crea una página por etiqueta en `/tags/pan/` y necesita `templates/tag.js`, que recibe `items` y `pagination` como `list.js`. En las páginas, `tags` es una lista de `{ name, url }`. La dirección `/tags/` no se puede cambiar. Si la web original tenía las etiquetas en otra dirección, o no tenía páginas de etiquetas, usa un campo propio, como `categoria: Noticias`, en vez de `tags`.
+**Etiquetas.** Con `tags: pan, cocina`, Olivo crea una página por etiqueta en `/tags/pan/` y necesita `templates/tag.js`, que recibe `items` y `pagination` como `list.js`. En las páginas, `tags` es una lista de `{ name, url }`. La dirección `/tags/` no se puede cambiar. Si la web original tenía las etiquetas en otra dirección, o no tenía páginas de etiquetas, usa un campo propio, como `categoria: Noticias`, en vez de `tags`. En la sección 8 hay un ejemplo.
 
-**RSS.** Siempre es `/feed.xml`. Si el original estaba en otra dirección, avisa.
+**RSS.** Olivo lo crea en `/feed.xml`. Si el original estaba en otra dirección, al final de la sección 8 se explica cómo conservarla.
 
 ## 7. Lo que no se puede convertir
 
@@ -255,13 +257,121 @@ Olivo genera archivos fijos. No lo simules: dilo.
 - Lo que necesita un servidor: formularios que envían a un PHP propio, buscadores con base de datos, zonas de usuarios, carritos. Conserva su HTML y avisa de que no funcionará si ese servidor no está. Los formularios de servicios externos sí siguen funcionando.
 - Las webs cuyo HTML está casi vacío porque el texto lo pone JavaScript, como muchas hechas con React o con constructores de páginas. Pide el HTML guardado desde el navegador, con el texto dentro.
 
-## 8. Orden de trabajo
+## 8. Si la web está hecha con 11ty, Jekyll o Hugo
+
+Hay dos formas de convertirla. Lo que se dice aquí se suma a las secciones anteriores.
+
+| | Desde la web generada | Desde el proyecto original |
+| --- | --- | --- |
+| Qué recibes | El HTML final: `_site/` en 11ty y Jekyll, `public/` en Hugo | Los textos, las plantillas y la configuración |
+| Cómo se hace | Como cualquier web HTML, con las secciones 1 a 7 | Los textos ya están en Markdown y pasan casi tal cual. Se traducen las plantillas y los datos |
+| A favor | El aspecto y las direcciones están a la vista, sin nada que interpretar | El resultado es más limpio y más fácil de mantener |
+| En contra | Hay que rehacer el Markdown a partir del HTML, y los borradores no están | Lo que hacían los plugins y los temas no está en los textos |
+
+**Lo mejor es tener las dos cosas**: convierte desde el proyecto y usa la web generada como modelo para comparar. Si solo te dan el proyecto, pide también la web generada, y explica que es la carpeta que aparece al ejecutar `npx @11ty/eleventy`, `bundle exec jekyll build` o `hugo`. Si no puede ser, sigue, y avisa de que no has podido comparar. No necesitas `node_modules/` ni las carpetas de caché.
+
+Trabaja siempre en una carpeta nueva: los tres usan nombres que en Olivo significan otra cosa. Sobre todo, el `public/` de Hugo es la web ya generada, no los archivos fijos.
+
+### Dónde está cada cosa
+
+| | 11ty | Jekyll | Hugo | Olivo |
+| --- | --- | --- | --- | --- |
+| Configuración | `eleventy.config.js` o `.eleventy.js` | `_config.yml` | `hugo.toml`, `config.toml` o `config/` | `site.json` |
+| Textos | Donde diga `dir.input`, o la raíz | La raíz y `_posts/` | `content/` | `content/` |
+| Plantillas | `_includes/` | `_layouts/` e `_includes/` | `layouts/` y `themes/` | `templates/` |
+| Datos | `_data/`, `*.11tydata.js`, `*.json` | `_data/` | `data/` | `site.json`, o un módulo en `templates/` |
+| Archivos fijos | Los de `addPassthroughCopy` | Los que no empiezan por `---` | `static/` y `assets/` | `public/` |
+| Dirección de `contacto.md` | `/contacto/` | `/contacto.html` | `/contacto/` | `/contacto/` |
+| Cómo se cambia | `permalink` | `permalink` | `url`, `slug`, `[permalinks]` | `url` |
+
+Toma las direcciones de la web generada, no las deduzcas. Si coinciden con las de Olivo, no pongas `url`.
+
+### Los textos
+
+- **Datos del principio.** Pásalos al formato de la sección 3, estén en YAML, TOML (entre `+++`), JSON o JavaScript. Una lista en varias líneas va en una sola: `tags: pan, cocina`. Un grupo de campos, como `author.name`, se separa: `authorName`. De la fecha, deja `AAAA-MM-DD`; si la web muestra la hora, guárdala en otro campo.
+- **Datos heredados.** Busca los que no están en la página, sino en la configuración o en un archivo de la carpeta: `defaults` en Jekyll, `*.11tydata.js` en 11ty, `cascade` en Hugo.
+- **Código dentro del texto.** `{{ }}`, `{% %}` y `{{< >}}` no funcionan en Olivo: sustitúyelos por el resultado que tienen en la web generada. Los que están dentro de un ejemplo de código se quedan, pero quita el `{% raw %}` que los rodea.
+- **Lo que el Markdown de Olivo no hace.** Estas cosas saldrían distintas o a la vista. Copia en su lugar el HTML de la web generada, como dice la sección 3:
+  - Los `id` de los títulos. Jekyll y Hugo los ponen siempre, y 11ty, con un plugin. Consérvalos al menos en los títulos a los que apunta un enlace o un índice.
+  - Las notas al pie, `[^1]`, y los atributos, como `{: .clase}` o `{.clase}`.
+  - Las comillas, rayas y puntos suspensivos tipográficos que Jekyll y Hugo ponen solos: `"hola"` pasa a `“hola”`. Escríbelos ya convertidos.
+  - El código coloreado. Copia el bloque `<pre>` generado, con sus `<span>`, y su CSS. Si prefieres un bloque Markdown normal, saldrá sin colores: avísalo.
+- **Enlaces e imágenes.** `{% post_url %}`, `{{< ref >}}` y los enlaces a archivos `.md` pasan a la dirección final. Una imagen guardada junto al texto va a `public/` con la ruta que tenía en la web generada.
+- **Borradores y entradas con fecha futura.** Ponles `draft: true`. Jekyll guarda los borradores en `_drafts/`. Olivo publica las fechas futuras, y los otros pueden no hacerlo.
+
+### Las plantillas
+
+Traduce Nunjucks, Liquid o las plantillas de Go a funciones de JavaScript, según la sección 4:
+
+| Antes | En Olivo |
+| --- | --- |
+| `layout: post.njk` o `layout: post` | `template: post`, o nada si ya es la que toca |
+| `{% include %}`, `{{ partial }}` | Un módulo que se importa, como `base.js` |
+| `{{ content }}`, `{{ .Content }}` | `${content}` |
+| `{% for %}`, `{{ range }}` | `` items.map((item) => `...`).join('') `` |
+| `{% if %}`, `{{ with }}` | `` ${campo ? `...` : ''} `` |
+| Filtros, *shortcodes* y funciones de la configuración | Funciones de JavaScript en `templates/` |
+| `page.url`, `.RelPermalink` | `url` |
+| `site.posts`, `collections.posts`, `.Site.RegularPages` | `collections.blog`, o el nombre de la carpeta |
+
+- **El orden.** Olivo y Jekyll ponen primero lo más nuevo. 11ty, lo más antiguo, y muchas plantillas le dan la vuelta con `reverse`. Hugo mira antes `weight`. Comprueba el orden en la web generada y, si no coincide, ordena una copia en la plantilla: `[...items].reverse()`.
+- **La paginación.** Si el listado original no estaba repartido en páginas, pon en `perPage` un número mayor que el de entradas.
+- **Los resúmenes.** Para `.Summary` o `post.excerpt`, pon `<!--more-->` en el texto, en una línea suelta entre dos en blanco, donde acaba el resumen en la web generada. En el listado, usa `item.content.split('<!--more-->')[0]`. Los enlaces a `#algo` de esa parte necesitan la dirección completa.
+- **Lo que cambia en cada generación**, como el año actual en el pie, puedes calcularlo igual: `${new Date().getFullYear()}`.
+
+### Categorías, etiquetas y RSS
+
+Olivo crea `/tags/pan/` a partir de `tags`. Quita los acentos, pero conserva la ñ: `Cocina fácil` está en `/tags/cocina-fácil/` en Hugo y en `/tags/cocina-facil/` en Olivo. Hugo crea además `/categories/`, y Jekyll no crea ninguna de estas páginas sin un plugin.
+
+Para conservar otra dirección, no uses `tags`. Guarda los valores en un campo propio, `categorias: Pan, Cocina fácil`, y crea una página por cada uno:
+
+```
+---
+title: Cocina fácil
+url: /categories/cocina-fácil/
+template: categoria
+---
+```
+
+`templates/categoria.js`
+
+```js
+import base from './base.js';
+
+export default (page) => base({
+  ...page,
+  content: `<ul>${page.collections.blog
+    .filter((item) => (item.categorias || '').split(', ').includes(page.title))
+    .map((item) => `<li><a href="${item.url}">${item.title}</a></li>`).join('')}</ul>`,
+});
+```
+
+La lista de todas las etiquetas, como `/tags/`, es una página normal, `content/tags.md`, con una plantilla que recorre `allTags`.
+
+Un RSS que no estaba en `/feed.xml` se conserva de la misma forma, para no perder a sus lectores: una página con `url: /index.xml` y una plantilla que devuelva el XML en vez de HTML.
+
+### Particularidades
+
+- **11ty.** La configuración es un programa: léela entera, porque los filtros, las colecciones y los plugins cambian el resultado. Si usa el plugin de imágenes, copia las ya optimizadas y su HTML de la web generada.
+- **Jekyll.** La fecha y la dirección de una entrada salen del nombre, `2026-12-31-hola.md`, y por defecto la dirección es `/categoría/2026/12/31/hola.html`. Ponla en `url`. Si `_config.yml` tiene `theme`, las plantillas y el CSS no están en el proyecto: usa los de la web generada.
+- **Hugo.** `_index.md` es el listado de su carpeta: en Olivo, `index.md`. En cambio, `entrada/index.md` es una página normal: en Olivo, `entrada.md`. Las direcciones van en minúsculas aunque el archivo no. El menú puede estar en la configuración. Si usa un tema, pide la carpeta `themes/`. Las páginas de `aliases` solo redirigen: copia esos `.html` a `public/`.
+
+### Lo que no pasa solo
+
+Olivo no tiene plugins. Usa el resultado que ya está en la web generada, y dile a la persona qué dejará de actualizarse solo:
+
+- CSS hecho con Sass, PostCSS o Tailwind, y JavaScript empaquetado: copia el archivo final. Conserva su nombre, aunque sea `main.30bbab.css`.
+- Imágenes en varios tamaños.
+- Datos descargados de otro sitio al generar la web: quedan fijos.
+- Buscadores que crean su índice al generar.
+
+## 9. Orden de trabajo
 
 1. Haz la lista de todas las páginas, con su dirección.
 2. Compara la cabecera, el menú, el pie y el `<head>` de todas. Apunta qué es común y qué cambia.
 3. Escribe `site.json` y las plantillas.
 4. Convierte las páginas una a una, enteras.
-5. Comprueba el resultado con la lista de la sección 9.
+5. Comprueba el resultado con la lista de la sección 10.
 6. Entrégalo.
 
 Si la web es grande, empieza por las plantillas y dos o tres páginas distintas, y pide a la persona que las pruebe antes de seguir. Después ve por partes, y di en cada una qué páginas llevas y cuáles faltan.
@@ -274,15 +384,15 @@ Acaba siempre con:
 - Las direcciones que han cambiado, lo que no se ha podido convertir y las dudas. Si no hay nada, dilo.
 - Cómo probarlo: poner todo junto a la carpeta `olivo/`, abrir una terminal en esa carpeta, ejecutar `node olivo serve` y abrir http://localhost:8080. No hace falta `node olivo init`. Si sale un error, que te lo copie entero.
 
-## 9. Comprobaciones
+## 10. Comprobaciones
 
 Si puedes ejecutar Node.js 20 o posterior, [descarga Olivo](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), copia su carpeta `olivo/` junto a tu resultado, ejecuta `node olivo build` y compara `_dist/` con la web original. Si no puedes, repásalo leyendo, y di que no lo has ejecutado.
 
-- [ ] Hay una página por cada `.html` original, con la misma dirección.
+- [ ] Hay una página por cada `.html` de la web original, con la misma dirección.
 - [ ] Cada página tiene el mismo texto que la original, entero.
 - [ ] Todos los enlaces internos empiezan por `/` y llevan a algo que existe.
 - [ ] En `content/`, los bloques HTML no tienen sangría ni líneas en blanco.
-- [ ] No aparece la palabra `undefined`, ni etiquetas HTML a la vista.
+- [ ] No aparece la palabra `undefined`, ni etiquetas HTML a la vista, ni `{{` o `{%` fuera de los ejemplos de código.
 - [ ] Todas las páginas tienen `title`, y existe cada plantilla que se usa.
 - [ ] En `content/` solo hay archivos `.md`, y existe `templates/package.json`.
 

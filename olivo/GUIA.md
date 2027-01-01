@@ -1,7 +1,7 @@
 # Guía de Olivo
 
 - [Empezar una web](#empezar-una-web)
-- [Convertir una web HTML con una IA](#convertir-una-web-html-con-una-ia)
+- [Convertir una web con una IA](#convertir-una-web-con-una-ia)
 - [Lo básico](#lo-básico)
 - [Qué hay en la carpeta](#qué-hay-en-la-carpeta)
 - [Procedimientos](#procedimientos)
@@ -73,13 +73,13 @@ export default ({ title, content }) => `<!DOCTYPE html>
 
 Cuando añadas una colección necesitarás `post.js` y `list.js`, y cuando uses etiquetas, `tag.js`. Están explicadas en [Plantillas](#plantillas). Si falta alguna, Olivo te dice cuál.
 
-## Convertir una web HTML con una IA
+## Convertir una web con una IA
 
-El archivo `olivo/IA.md` explica a una IA, como ChatGPT o Claude, cómo pasar una web HTML a Olivo sin cambiar sus textos, su diseño ni sus direcciones.
+El archivo `olivo/IA.md` explica a una IA, como ChatGPT o Claude, cómo pasar una web a Olivo sin cambiar sus textos, su diseño ni sus direcciones. Sirve para webs en HTML y para webs hechas con [11ty, Jekyll o Hugo](#si-tu-web-está-hecha-con-11ty-jekyll-o-hugo).
 
 1. Guarda una copia de tu web original.
 2. Crea una carpeta para el proyecto y copia dentro la carpeta `olivo`. No ejecutes `init`: los archivos los hará la IA.
-3. Dale a la IA los `.html` de tu web, el CSS y el JavaScript, y este mensaje:
+3. Dale a la IA los archivos de tu web, es decir, los `.html`, el CSS y el JavaScript, y este mensaje:
 
    > Convierte esta web a Olivo siguiendo las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
 
@@ -94,6 +94,17 @@ Ten en cuenta que:
 - Si tu web es grande, pídele que vaya por partes.
 - Lo que necesita un servidor, como un buscador propio o un formulario con PHP, no se convierte.
 - Las direcciones como `/contacto.html` se conservan. Las que acaban en `.php` o llevan `?` no, y la IA debe darte la lista.
+
+### Si tu web está hecha con 11ty, Jekyll o Hugo
+
+Los pasos son los mismos. Solo cambia lo que le das a la IA en el paso 3, y hay dos opciones:
+
+- **La web ya generada**, que es HTML normal: la carpeta `_site/` en 11ty y Jekyll, o `public/` en Hugo. Es lo más sencillo, y el aspecto se conserva. A cambio, la IA tiene que rehacer tus textos en Markdown a partir del HTML.
+- **El proyecto original**, sin `node_modules/`. El resultado es mejor, porque tus textos ya están en Markdown y pasan casi tal cual. La IA traduce las plantillas y los datos de cada página. Si usas un tema, dale también sus archivos.
+
+Lo mejor es darle las dos cosas: el proyecto para convertirlo y la web generada para comprobar que queda igual.
+
+Olivo no tiene plugins. Lo que hacían los tuyos, como optimizar imágenes, colorear código o convertir Sass, queda como está en la web generada, pero no se repetirá con lo que escribas después.
 
 ## Lo básico
 
