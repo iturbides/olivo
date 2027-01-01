@@ -389,7 +389,7 @@ Acaba siempre con:
 
 ## 10. Comprobaciones
 
-Si puedes ejecutar Node.js 20 o posterior, [descarga Olivo](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), copia su carpeta `olivo/` junto a tu resultado, ejecuta `node olivo build` y compara `_dist/` con la web original. Si no puedes, repásalo leyendo, y di que no lo has ejecutado.
+Si puedes ejecutar Node.js 20 o posterior, pon la carpeta `olivo/` junto a tu resultado, con `npx olivo` o desde la [descarga de Olivo](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), ejecuta `node olivo build` y compara `_dist/` con la web original. Si no puedes, repásalo leyendo, y di que no lo has ejecutado.
 
 - [ ] Hay una página por cada `.html` de la web original, con la misma dirección, salvo las antiguas que la persona haya descartado.
 - [ ] Cada página tiene el mismo texto que la original, entero.

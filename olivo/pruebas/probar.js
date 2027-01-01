@@ -8,9 +8,10 @@ const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { generar, construir, listarArchivos } = require('../lib/generar.js');
 const { servir } = require('../lib/servir.js');
-const { iniciar } = require('../lib/iniciar.js');
+const { iniciar, copiarOlivo } = require('../lib/iniciar.js');
 
 const esperado = path.join(__dirname, 'esperado');
 
@@ -90,7 +91,7 @@ async function probar(temporal) {
 
   // init crea una web que funciona, y no escribe nada si algo ya existe.
   const nueva = path.join(temporal, 'nueva');
-  iniciar(nueva, { copiarOlivo: false });
+  iniciar(nueva);
   assert.deepStrictEqual(fs.readdirSync(nueva).sort(), ['content', 'public', 'site.json', 'templates']);
   await construir(nueva);
   comprobarEnlaces((await generar(nueva)).salida);
@@ -112,7 +113,7 @@ async function probar(temporal) {
 
   // init empty: lo mínimo también funciona, y admite un blog con etiquetas y paginación.
   const vacia = path.join(temporal, 'vacia');
-  iniciar(vacia, { copiarOlivo: false, vacia: true });
+  iniciar(vacia, { vacia: true });
   await construir(vacia);
   fs.mkdirSync(path.join(vacia, 'content/blog'));
   fs.writeFileSync(path.join(vacia, 'content/blog/index.md'), '---\ntitle: Blog\n---\n');
@@ -126,8 +127,27 @@ async function probar(temporal) {
 
   const ocupada = path.join(temporal, 'ocupada');
   fs.mkdirSync(path.join(ocupada, 'public'), { recursive: true });
-  assert.throws(() => iniciar(ocupada, { copiarOlivo: false }), /ya existe: public/);
+  assert.throws(() => iniciar(ocupada), /ya existe: public/);
   assert.deepStrictEqual(fs.readdirSync(ocupada), ['public']);
+
+  // npx olivo: copia la carpeta olivo/ completa y nada más, y no toca la que ya exista.
+  const proyecto = path.join(temporal, 'proyecto');
+  const npx = (...argumentos) => spawnSync(process.execPath,
+    [path.join(__dirname, '../olivo-copiar.js'), ...argumentos], { cwd: proyecto, encoding: 'utf8' });
+  fs.mkdirSync(proyecto);
+  assert.strictEqual(npx('init').status, 1);
+  assert.deepStrictEqual(fs.readdirSync(proyecto), []);
+  assert.strictEqual(npx().status, 0);
+  assert.deepStrictEqual(fs.readdirSync(proyecto), ['olivo']);
+  const copia = path.join(proyecto, 'olivo');
+  assert.deepStrictEqual(leer(copia), Object.fromEntries(Object.entries(leer(path.join(__dirname, '..')))
+    .filter(([archivo]) => !/^(ejemplo|vacia)\/_dist\//.test(archivo))));
+  fs.writeFileSync(path.join(copia, 'GUIA.md'), 'cambiada');
+  const repetida = npx();
+  assert.strictEqual(repetida.status, 1);
+  assert.match(repetida.stderr, /no he copiado nada/);
+  assert.strictEqual(fs.readFileSync(path.join(copia, 'GUIA.md'), 'utf8'), 'cambiada');
+  assert.throws(() => copiarOlivo(proyecto), /ya existe olivo/);
 
   // El servidor muestra lo nuevo, lo cambiado y lo borrado sin reiniciarlo.
   const servidor = await servir(web, 0);

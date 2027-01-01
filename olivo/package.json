@@ -1,6 +1,6 @@
 {
   "name": "olivo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Generador de sitios estáticos sencillo, sin dependencias y hecho para durar.",
   "keywords": [
     "static-site-generator",
@@ -11,7 +11,8 @@
   "homepage": "https://olivossg.netlify.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iturbides/olivo.git"
+    "url": "git+https://github.com/iturbides/olivo.git",
+    "directory": "olivo"
   },
   "bugs": {
     "url": "https://github.com/iturbides/olivo/issues"
@@ -20,6 +21,7 @@
   "type": "commonjs",
   "main": "olivo.js",
   "bin": {
+    "olivo": "olivo-copiar.js",
     "olivo-global": "olivo-global.js"
   },
   "scripts": {
@@ -28,7 +30,9 @@
   },
   "files": [
     "GUIA.md",
+    "IA.md",
     "olivo.js",
+    "olivo-copiar.js",
     "olivo-global.js",
     "lib/",
     "vendor/",

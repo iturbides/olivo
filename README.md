@@ -17,7 +17,7 @@ Olivo convierte archivos Markdown en una web lista para publicar. Es sencillo, n
 Muchos generadores sacan versiones nuevas sin parar, y mantener una web al día acaba dando más trabajo que escribirla. Olivo va por otro camino:
 
 - **Cada web lleva su propia copia.** Una web hecha hoy seguirá usando la misma versión dentro de diez años, aunque Olivo cambie.
-- **No descarga nada.** Solo necesita Node.js. No hay `node_modules/`.
+- **No tiene dependencias.** Solo necesita Node.js. No hay `node_modules/`.
 - **Solo se actualiza cuando es imprescindible.**
 
 ## Qué hace
@@ -33,11 +33,16 @@ No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScrip
 
 ## Instalación
 
-Necesitas [Node.js](https://nodejs.org) 20 o posterior. De este repositorio solo hace falta la carpeta `olivo/`:
+Necesitas [Node.js](https://nodejs.org) 20 o posterior.
 
-1. [Descarga el repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip) y descomprímelo.
-2. Crea una carpeta vacía para tu proyecto, por ejemplo `mi-web`, y copia dentro la carpeta `olivo`.
-3. Abre una terminal en `mi-web` y elige cómo empezar.
+1. Crea una carpeta vacía para tu proyecto, por ejemplo `mi-web`, y abre una terminal en ella.
+2. Ejecuta esto para copiar Olivo dentro, en la carpeta `olivo/`. Si te pregunta si quieres continuar, pulsa Intro:
+
+```
+npx olivo
+```
+
+3. Elige cómo empezar.
 
 **Con una web de ejemplo**, lista para cambiar los textos y el diseño:
 
@@ -59,7 +64,9 @@ En los tres casos, para ver la web:
 node olivo serve
 ```
 
-Abre http://localhost:8080. Desde este momento no necesitas conexión: Olivo va dentro de tu proyecto.
+Abre http://localhost:8080. Desde este momento no necesitas conexión ni npm: Olivo va dentro de tu proyecto.
+
+**Sin npm:** [descarga el repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), descomprímelo y copia su carpeta `olivo` dentro de la de tu proyecto. Lo demás es igual.
 
 ## Convertir una web con una IA
 
@@ -79,6 +86,7 @@ Los comandos se ejecutan desde la carpeta de tu web:
 
 | Comando | Qué hace |
 | --- | --- |
+| `npx olivo` | Copia la carpeta `olivo/`. Si ya existe, no la toca |
 | `node olivo init` | Crea una web de ejemplo. No pisa nada que ya exista |
 | `node olivo init empty` | Crea una web vacía, con lo mínimo. Tampoco pisa nada |
 | `node olivo serve` | Muestra la web en http://localhost:8080, con los borradores |

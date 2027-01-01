@@ -21,7 +21,7 @@ if (esLaCopiaDeEstaWeb && orden === 'init') {
         '  node olivo init        crea una web de ejemplo en la carpeta actual\n' +
         '  node olivo init empty  crea una web vacía, con lo mínimo para empezar');
     }
-    iniciar(web, { copiarOlivo: false, vacia: resto.length > 0 });
+    iniciar(web, { vacia: resto.length > 0 });
     console.log('Tu web está lista. Para verla: node olivo serve');
   } catch (error) {
     console.error(describir(error));

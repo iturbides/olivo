@@ -1,48 +1,45 @@
 'use strict';
 
-// Crea una web (content, templates, public y site.json): la de ejemplo o, con
-// "empty", una vacía con lo mínimo para que funcione.
-//   node olivo init [empty]              junto a la carpeta olivo/ que ya tienes
-//   olivo-global init [carpeta] [empty]  y además copia Olivo dentro, en olivo/
+// Las dos formas de crear archivos. Ninguna pisa nada.
+//   iniciar       la web (content, templates, public y site.json): la de ejemplo
+//                 o una vacía con lo mínimo (node olivo init [empty])
+//   copiarOlivo   la carpeta olivo/, y nada más (npx olivo)
 
 const fs = require('fs');
 const path = require('path');
 const { listarArchivos, ErrorDeWeb } = require('./generar.js');
 
 const OLIVO = path.join(__dirname, '..');
-const PARTES = ['olivo.js', 'olivo-global.js', 'package.json', 'GUIA.md', 'LICENSE',
-  'lib', 'vendor', 'ejemplo', 'vacia', 'pruebas'];
 
-function iniciar(destino, { copiarOlivo, vacia = false }) {
-  const modelo = vacia ? 'vacia' : 'ejemplo';
-  const copias = new Map(); // archivo de destino -> archivo de origen
-  for (const archivo of listarArchivos(path.join(OLIVO, modelo))) {
-    if (archivo.startsWith('_dist/')) continue; // si se ha generado para probarlo
-    copias.set(archivo, path.join(OLIVO, modelo, archivo));
-  }
-  if (copiarOlivo) {
-    for (const parte of PARTES) {
-      const origen = path.join(OLIVO, parte);
-      if (!fs.statSync(origen).isDirectory()) copias.set('olivo/' + parte, origen);
-      else for (const archivo of listarArchivos(origen)) {
-        if ((parte === 'ejemplo' || parte === 'vacia') && archivo.startsWith('_dist/')) continue;
-        copias.set('olivo/' + parte + '/' + archivo, path.join(origen, archivo));
-      }
-    }
-  }
+// Las webs de ejemplo pueden tener un _dist, si se han generado para probarlas.
+const esGenerado = (archivo) => /^((ejemplo|vacia)\/)?_dist\//.test(archivo);
 
-  // No pisa nada: si algo ya existe, se detiene antes de escribir.
-  const nombres = [...new Set([...copias.keys()].map((archivo) => archivo.split('/')[0]))];
-  const existentes = nombres.filter((nombre) => fs.existsSync(path.join(destino, nombre)));
-  if (existentes.length > 0) {
-    throw new ErrorDeWeb('no he creado nada, porque en "' + destino + '" ya existe: ' + existentes.join(', ') + '.' +
-      (existentes.join() === 'olivo' ? '\nPara crear la web junto a esa carpeta, ejecuta "node olivo init".' : ''));
-  }
-  for (const [archivo, origen] of copias) {
+function copiar(origen, destino) {
+  for (const archivo of listarArchivos(origen)) {
+    if (esGenerado(archivo)) continue;
     const ruta = path.join(destino, archivo);
     fs.mkdirSync(path.dirname(ruta), { recursive: true });
-    fs.writeFileSync(ruta, fs.readFileSync(origen));
+    fs.writeFileSync(ruta, fs.readFileSync(path.join(origen, archivo)));
   }
 }
 
-module.exports = { iniciar };
+function iniciar(web, { vacia = false } = {}) {
+  const modelo = path.join(OLIVO, vacia ? 'vacia' : 'ejemplo');
+  const existentes = fs.readdirSync(modelo).filter((nombre) => nombre !== '_dist' && fs.existsSync(path.join(web, nombre)));
+  if (existentes.length > 0) {
+    throw new ErrorDeWeb('no he creado nada, porque en "' + web + '" ya existe: ' + existentes.join(', ') + '.');
+  }
+  copiar(modelo, web);
+}
+
+function copiarOlivo(carpeta) {
+  const destino = path.join(carpeta, 'olivo');
+  if (fs.existsSync(destino)) {
+    throw new ErrorDeWeb('no he copiado nada, porque en "' + carpeta + '" ya existe olivo.\n' +
+      'Para usar esa copia: node olivo serve\n' +
+      'Para cambiarla por otra versión, borra antes la carpeta olivo.');
+  }
+  copiar(OLIVO, destino);
+}
+
+module.exports = { iniciar, copiarOlivo };

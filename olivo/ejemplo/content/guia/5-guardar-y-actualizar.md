@@ -13,8 +13,9 @@ Guarda la carpeta entera, incluida `olivo/`. Con ella y con Node podrás volver 
 Si todo va bien, no hace falta. Si quieres una versión nueva:
 
 1. Guarda una copia de tu web.
-2. Borra la carpeta `olivo/` y pon la nueva en su lugar. No las mezcles.
-3. Ejecuta `node olivo build` y revisa la web.
+2. Borra la carpeta `olivo/` de tu web.
+3. Desde la carpeta de tu web, ejecuta `npx olivo@latest` para copiar la versión más reciente.
+4. Ejecuta `node olivo build` y revisa la web.
 
 Tus textos, tus plantillas, `public/` y `site.json` no se tocan.
 

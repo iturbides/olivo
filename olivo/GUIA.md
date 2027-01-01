@@ -16,12 +16,14 @@
 
 ## Empezar una web
 
-Necesitas Node.js 20 o posterior y la carpeta `olivo/`, que está dentro de la [descarga del repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip).
+Necesitas Node.js 20 o posterior.
 
-1. Crea una carpeta vacía para tu proyecto, por ejemplo `mi-web`, y copia dentro la carpeta `olivo`.
-2. Abre una terminal en `mi-web`, no dentro de `olivo/`.
+1. Crea una carpeta vacía para tu proyecto, por ejemplo `mi-web`, y abre una terminal en ella.
+2. Ejecuta `npx olivo` para copiar Olivo dentro, en la carpeta `olivo/`. Si te pregunta si quieres continuar, pulsa Intro.
 3. Ejecuta `node olivo init` para tener una web de ejemplo, o `node olivo init empty` para una vacía.
 4. Ejecuta `node olivo serve` y abre http://localhost:8080.
+
+`npx` viene con Node.js y solo hace falta para ese paso. Si no lo tienes o no quieres usarlo, [descarga el repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip) y copia su carpeta `olivo` dentro de `mi-web`. El resultado es el mismo.
 
 Puedes dar a `mi-web` el nombre que quieras, pero la carpeta `olivo/` debe llamarse así.
 
@@ -78,7 +80,7 @@ Cuando añadas una colección necesitarás `post.js` y `list.js`, y cuando uses 
 El archivo `olivo/IA.md` explica a una IA, como ChatGPT o Claude, cómo pasar una web a Olivo sin cambiar sus textos, su diseño ni sus direcciones. Sirve para webs en HTML y para webs hechas con [11ty, Jekyll o Hugo](#si-tu-web-está-hecha-con-11ty-jekyll-o-hugo).
 
 1. Guarda una copia de tu web original.
-2. Crea una carpeta para el proyecto y copia dentro la carpeta `olivo`. No ejecutes `init`: los archivos los hará la IA.
+2. Crea una carpeta para el proyecto, abre una terminal en ella y ejecuta `npx olivo`. No ejecutes `init`: los archivos los hará la IA.
 3. Dale a la IA los archivos de tu web, es decir, los `.html`, el CSS y el JavaScript, y este mensaje:
 
    > Convierte esta web a Olivo siguiendo las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
@@ -340,8 +342,8 @@ _dist/
 **Actualizar Olivo.** No hace falta hacerlo si todo va bien. Cuando quieras:
 
 1. Guarda una copia de tu web.
-2. [Descarga el repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip) y descomprímelo.
-3. Borra la carpeta `olivo/` de tu web y copia la nueva en su lugar. No las mezcles.
+2. Borra la carpeta `olivo/` de tu web.
+3. Desde la carpeta de tu web, ejecuta `npx olivo@latest` para copiar la versión más reciente. También puedes copiar la carpeta `olivo` de la [descarga del repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip).
 4. Ejecuta `node olivo build` y revisa la web.
 
 Tus textos, plantillas y `site.json` no se tocan.
@@ -354,7 +356,8 @@ Olivo dice qué archivo falla. Si un `build` falla al leer tus archivos o tus pl
 
 | Mensaje | Qué hacer |
 | --- | --- |
-| `Cannot find module '.../olivo'` | No estás en la carpeta de tu web. Entra en ella con `cd` |
+| `Cannot find module '.../olivo'` | No estás en la carpeta de tu web, y entonces entra en ella con `cd`, o falta la carpeta `olivo/`, y entonces ejecuta `npx olivo` |
+| `no he copiado nada, porque ... ya existe olivo` | La carpeta ya tiene Olivo. Sigue con `node olivo serve`, o mira [cómo actualizarlo](#guardar-y-actualizar) |
 | No sale nada al ejecutar el comando | Hay un `olivo.json` o un `olivo.js` junto a la carpeta `olivo/`. Cámbiale el nombre |
 | `no he creado nada, porque ... ya existe` | `init` no pisa lo que hay. Borra o mueve lo que indica, si no lo necesitas |
 | `no entiendo "init ..."` | Detrás de `init` solo puede ir `empty` |
