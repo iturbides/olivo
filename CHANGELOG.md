@@ -6,12 +6,12 @@ Olivo solo cambia cuando es imprescindible, así que esta lista debería crecer 
 
 Ya está en GitHub y llegará a npm con la próxima versión. El código que genera las webs no cambia.
 
-- `olivo/IA.md` explica también cómo [crear una web desde cero con una IA](https://olivossg.netlify.app/guia/1-empezar/#ia), y cómo usar los injertos que ya existen.
+- `olivo/IA.md` explica también cómo [crear una web desde cero con una IA](https://olivossg.com/guia/1-empezar/#ia), y cómo usar los injertos que ya existen.
 - Los injertos para descargar están en la carpeta [injertos/](https://github.com/iturbides/olivo/tree/main/injertos) del repositorio. No forman parte de `olivo/`.
 
 ## 0.4.0
 
-El botón de modo claro y oscuro de la web de ejemplo es ahora un [injerto](https://olivossg.netlify.app/injertos/): para quitarlo basta con borrar sus dos archivos de `public/injertos/`. Los colores siguen en `public/css/estilos.css`.
+El botón de modo claro y oscuro de la web de ejemplo es ahora un [injerto](https://olivossg.com/injertos/): para quitarlo basta con borrar sus dos archivos de `public/injertos/`. Los colores siguen en `public/css/estilos.css`.
 
 Los injertos que tienen que cargarse antes que la página acaban en `.inicio.js`. De eso se encarga `templates/injertos.js`.
 
@@ -21,9 +21,9 @@ El código que genera las webs no cambia, así que no hace falta actualizar las 
 
 ## 0.3.0
 
-Las webs nuevas vienen preparadas para los [injertos](https://olivossg.netlify.app/injertos/): unos pocos archivos que copias en tu web y que añaden una función, como un buscador. `node olivo init` y `node olivo init empty` crean la carpeta `public/injertos/`, y lo que pongas en ella se enlaza solo.
+Las webs nuevas vienen preparadas para los [injertos](https://olivossg.com/injertos/): unos pocos archivos que copias en tu web y que añaden una función, como un buscador. `node olivo init` y `node olivo init empty` crean la carpeta `public/injertos/`, y lo que pongas en ella se enlaza solo.
 
-El código que genera las webs no cambia, así que no hace falta actualizar las que ya tengas. Para usar injertos en una de ellas, basta con [añadir un archivo y dos líneas](https://olivossg.netlify.app/injertos/#preparar).
+El código que genera las webs no cambia, así que no hace falta actualizar las que ya tengas. Para usar injertos en una de ellas, basta con [añadir un archivo y dos líneas](https://olivossg.com/injertos/#preparar).
 
 ## 0.2.0
 

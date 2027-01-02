@@ -5,6 +5,6 @@ buscador. Todos los .css y .js que pongas en esta carpeta se enlazan solos en
 todas las páginas. Para quitar un injerto, borra sus archivos.
 
 Injertos para descargar y cómo crear los tuyos:
-https://olivossg.netlify.app/injertos/
+https://olivossg.com/injertos/
 
 Puedes borrar este archivo.

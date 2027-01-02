@@ -9,7 +9,7 @@
 
 Olivo convierte archivos Markdown en una web lista para publicar. Es sencillo, no instala dependencias y está hecho para durar.
 
-- [Ver la web de ejemplo](https://olivossg.netlify.app)
+- [Ver la web de ejemplo](https://olivossg.com)
 - [Leer la guía completa](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md)
 
 ## Por qué existe
@@ -74,7 +74,7 @@ Puedes contarle a una IA, como ChatGPT o Claude, qué web quieres, y que la prep
 
 > Quiero una web nueva hecha con Olivo. Sigue las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md, apartado «Si no hay web anterior». Empieza por hacerme las preguntas que necesites.
 
-Si no puede abrir direcciones, guarda [ese archivo](https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md) y adjúntaselo. Te preguntará qué páginas, qué estilo y qué funciones quieres, y te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/` y ejecuta `node olivo serve`. Lo que no sepa, como un teléfono o un precio, lo marcará con la palabra `PENDIENTE`. Los pasos completos están en la [web de Olivo](https://olivossg.netlify.app/guia/1-empezar/#ia).
+Si no puede abrir direcciones, guarda [ese archivo](https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md) y adjúntaselo. Te preguntará qué páginas, qué estilo y qué funciones quieres, y te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/` y ejecuta `node olivo serve`. Lo que no sepa, como un teléfono o un precio, lo marcará con la palabra `PENDIENTE`. Los pasos completos están en la [web de Olivo](https://olivossg.com/guia/1-empezar/#ia).
 
 ## Convertir una web con una IA
 
@@ -156,7 +156,7 @@ A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos po
 
 Su CSS y su JavaScript van en `public/injertos/`, y se enlazan solos en todas las páginas. Para quitar un injerto, borra sus archivos.
 
-Hay [seis listos para descargar](https://github.com/iturbides/olivo/tree/main/injertos). En la [web de Olivo](https://olivossg.netlify.app/injertos/) están los pasos para ponerlos y para crear los tuyos.
+Hay [seis listos para descargar](https://github.com/iturbides/olivo/tree/main/injertos). En la [web de Olivo](https://olivossg.com/injertos/) están los pasos para ponerlos y para crear los tuyos.
 
 ### Publicar
 

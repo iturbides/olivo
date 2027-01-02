@@ -26,7 +26,7 @@ El botón es un injerto: una función añadida que se puede quitar. Si no lo qui
 
 ## Añadir una función con un injerto
 
-A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web y que añaden una función. En la [web de Olivo](https://olivossg.netlify.app/injertos/) hay un buscador para descargar.
+A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web y que añaden una función. En la [web de Olivo](https://olivossg.com/injertos/) hay un buscador para descargar.
 
 Copia sus archivos, cada uno en su carpeta, y recarga con F5. Los `.css` y `.js` que estén en `public/injertos/` se enlazan solos. Para quitar un injerto, borra sus archivos.
 

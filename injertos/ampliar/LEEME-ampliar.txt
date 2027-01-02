@@ -29,7 +29,7 @@ ayuda con el texto del final.
 Si no pasa nada, puede que tus plantillas no enlacen los injertos.
 Ocurre en las webs que no vienen de "node olivo init". Se arregla una
 sola vez, con dos líneas:
-https://olivossg.netlify.app/injertos/#preparar
+https://olivossg.com/injertos/#preparar
 
 Qué imágenes se amplían
 -----------------------
@@ -68,7 +68,7 @@ Quiero poner el injerto «Ampliar imágenes» en mi web, hecha con Olivo,
 un generador de sitios estáticos. Lee antes cómo funcionan los injertos
 en estos dos enlaces. Del segundo, solo la sección «Los injertos»:
 
-https://olivossg.netlify.app/injertos/
+https://olivossg.com/injertos/
 https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
 
 Si no puedes abrirlos, dímelo y te copio su contenido. Te adjunto los

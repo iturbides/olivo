@@ -1,6 +1,6 @@
 # Injertos
 
-Un injerto son unos pocos archivos que copias en tu web para añadirle una función. Son tuyos desde ese momento y se quitan borrándolos. En la [web de Olivo](https://olivossg.netlify.app/injertos/) se explica qué son, cómo ponerlos y cómo crear los tuyos.
+Un injerto son unos pocos archivos que copias en tu web para añadirle una función. Son tuyos desde ese momento y se quitan borrándolos. En la [web de Olivo](https://olivossg.com/injertos/) se explica qué son, cómo ponerlos y cómo crear los tuyos.
 
 | Injerto | Qué hace | |
 | --- | --- | --- |

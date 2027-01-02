@@ -229,7 +229,7 @@ Pon `collection: blog` en los datos de `content/index.md`.
 
 ### Poner un injerto
 
-A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web. **Un injerto añade una función a la web, no cambia sus plantillas y se puede quitar sin que la web deje de estar completa.** El botón de modo claro y oscuro de la web de ejemplo es uno, y en la [web de Olivo](https://olivossg.netlify.app/injertos/) hay un buscador para descargar.
+A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web. **Un injerto añade una función a la web, no cambia sus plantillas y se puede quitar sin que la web deje de estar completa.** El botón de modo claro y oscuro de la web de ejemplo es uno, y en la [web de Olivo](https://olivossg.com/injertos/) hay un buscador para descargar.
 
 1. Copia los archivos del injerto en tu web, cada uno en su carpeta. Su CSS y su JavaScript van en `public/injertos/`. Si necesita una plantilla o una página, van en `templates/` y `content/`.
 2. Recarga con F5. Todos los `.css` y `.js` de `public/injertos/` se enlazan solos en todas las páginas.

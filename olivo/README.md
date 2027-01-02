@@ -19,7 +19,7 @@ Eso copia Olivo dentro de tu proyecto, en la carpeta `olivo/`, y nada más. Desd
 
 Cada web lleva su propia copia, así que seguirá usando la misma versión aunque Olivo cambie.
 
-- [Web de Olivo](https://olivossg.netlify.app)
+- [Web de Olivo](https://olivossg.com)
 - [Guía completa](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md), también en `olivo/GUIA.md`
 - [Código y cambios de cada versión](https://github.com/iturbides/olivo)
 
