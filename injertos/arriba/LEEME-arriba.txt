@@ -1,0 +1,68 @@
+INJERTO: VOLVER ARRIBA
+======================
+
+Para webs hechas con Olivo. Un botón redondo que aparece abajo a la
+derecha cuando se ha bajado una pantalla entera, y que lleva al comienzo
+de la página.
+
+Qué archivos trae
+-----------------
+
+public/injertos/arriba.css   el aspecto y el lugar
+public/injertos/arriba.js    crea el botón
+
+Cómo ponerlo
+------------
+
+1. Abre la carpeta injerto-arriba, la que sale al descomprimir el zip.
+2. Copia todo lo que hay dentro en la carpeta de tu web, la que contiene
+   "content", "templates" y "public". Si te pregunta por esas carpetas,
+   elige combinarlas: no se borra nada de lo que ya tienes.
+3. En una terminal, dentro de la carpeta de tu web, ejecuta:
+   node olivo serve
+4. Abre una página larga y baja. En las páginas cortas no sale.
+
+Si al copiar te pregunta por reemplazar un archivo y es la primera vez
+que pones este injerto, cancela: ya tienes otro con ese nombre. Pide
+ayuda con el texto del final.
+
+Si no pasa nada, puede que tus plantillas no enlacen los injertos.
+Ocurre en las webs que no vienen de "node olivo init". Se arregla una
+sola vez, con dos líneas:
+https://olivossg.netlify.app/injertos/#preparar
+
+Ajustes
+-------
+
+- Usa los colores de tu web. Para cambiar su tamaño o ponerlo a la
+  izquierda, edita public/injertos/arriba.css.
+
+Cómo quitarlo
+-------------
+
+Borra estos archivos de tu web:
+
+public/injertos/arriba.css
+public/injertos/arriba.js
+LEEME-arriba.txt
+
+Pedir ayuda a una IA
+--------------------
+
+Si algo no sale, copia este texto en la IA que uses y adjunta los
+archivos que dice:
+
+Quiero poner el injerto «Volver arriba» en mi web, hecha con Olivo, un
+generador de sitios estáticos. Lee antes cómo funcionan los injertos en
+estos dos enlaces. Del segundo, solo la sección «Los injertos»:
+
+https://olivossg.netlify.app/injertos/
+https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
+
+Si no puedes abrirlos, dímelo y te copio su contenido. Te adjunto los
+archivos del injerto, con su LEEME-arriba.txt, y de mi web
+templates/base.js y public/css/estilos.css. Dime paso a paso qué tengo
+que hacer, con el texto exacto que debo pegar y en qué archivo. No
+cambies nada de la carpeta olivo/. Lo que me pasa es esto:
+
+(escribe aquí qué has hecho y qué ves)

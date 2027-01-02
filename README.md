@@ -27,7 +27,7 @@ Muchos generadores sacan versiones nuevas sin parar, y mantener una web al día 
 - Direcciones limpias, RSS y sitemap
 - Plantillas que son funciones de JavaScript
 - Servidor local para ver los cambios al recargar
-- Instrucciones para que una IA [convierta tu web](#convertir-una-web-con-una-ia), de HTML, 11ty, Jekyll o Hugo
+- Instrucciones para que una IA [cree tu web](#crear-una-web-con-una-ia) desde cero, o [convierta la que tienes](#convertir-una-web-con-una-ia), de HTML, 11ty, Jekyll o Hugo
 
 No tiene plugins ni temas instalables, y no procesa imágenes, Sass ni JavaScript. Lo que eches en falta se puede añadir con un [injerto](#injertos).
 
@@ -67,6 +67,14 @@ node olivo serve
 Abre http://localhost:8080. Desde este momento no necesitas conexión ni npm: Olivo va dentro de tu proyecto.
 
 **Sin npm:** [descarga el repositorio](https://github.com/iturbides/olivo/archive/refs/heads/main.zip), descomprímelo y copia su carpeta `olivo` dentro de la de tu proyecto. Lo demás es igual.
+
+## Crear una web con una IA
+
+Puedes contarle a una IA, como ChatGPT o Claude, qué web quieres, y que la prepare ella. Crea una carpeta vacía, ejecuta en ella `npx olivo`, sin `init`, y dale este mensaje:
+
+> Quiero una web nueva hecha con Olivo. Sigue las instrucciones de https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md, apartado «Si no hay web anterior». Empieza por hacerme las preguntas que necesites.
+
+Si no puede abrir direcciones, guarda [ese archivo](https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md) y adjúntaselo. Te preguntará qué páginas, qué estilo y qué funciones quieres, y te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/` y ejecuta `node olivo serve`. Lo que no sepa, como un teléfono o un precio, lo marcará con la palabra `PENDIENTE`. Los pasos completos están en la [web de Olivo](https://olivossg.netlify.app/guia/1-empezar/#ia).
 
 ## Convertir una web con una IA
 
@@ -148,7 +156,7 @@ A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos po
 
 Su CSS y su JavaScript van en `public/injertos/`, y se enlazan solos en todas las páginas. Para quitar un injerto, borra sus archivos.
 
-En la web de Olivo hay un [buscador para descargar y los pasos para crear los tuyos](https://olivossg.netlify.app/injertos/).
+Hay [seis listos para descargar](https://github.com/iturbides/olivo/tree/main/injertos). En la [web de Olivo](https://olivossg.netlify.app/injertos/) están los pasos para ponerlos y para crear los tuyos.
 
 ### Publicar
 
@@ -185,6 +193,8 @@ Antes de subir un cambio, ejecuta las pruebas en esa misma carpeta:
 ```
 npm test
 ```
+
+Los injertos para descargar están en la carpeta `injertos/` del repositorio. Si cambias alguno, [rehaz su zip](https://github.com/iturbides/olivo/tree/main/injertos#si-cambias-un-injerto).
 
 ## Siembra tu propio Olivo
 

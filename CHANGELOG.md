@@ -2,6 +2,13 @@
 
 Olivo solo cambia cuando es imprescindible, así que esta lista debería crecer despacio.
 
+## Próxima versión
+
+Ya está en GitHub y llegará a npm con la próxima versión. El código que genera las webs no cambia.
+
+- `olivo/IA.md` explica también cómo [crear una web desde cero con una IA](https://olivossg.netlify.app/guia/1-empezar/#ia), y cómo usar los injertos que ya existen.
+- Los injertos para descargar están en la carpeta [injertos/](https://github.com/iturbides/olivo/tree/main/injertos) del repositorio. No forman parte de `olivo/`.
+
 ## 0.4.0
 
 El botón de modo claro y oscuro de la web de ejemplo es ahora un [injerto](https://olivossg.netlify.app/injertos/): para quitarlo basta con borrar sus dos archivos de `public/injertos/`. Los colores siguen en `public/css/estilos.css`.

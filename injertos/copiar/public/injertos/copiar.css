@@ -1,0 +1,8 @@
+/* Injerto: copiar código. Usa los colores de css/estilos.css */
+.copiar { position: relative; min-height: 2.5rem; }
+.copiar > pre { overflow-x: auto; padding-right: 3.25rem; }
+.copiar > button { position: absolute; top: .375rem; right: .375rem; width: 2.25rem; height: 2.25rem; padding: .4375rem; border: 1px solid var(--linea, currentColor); border-radius: 0; background: var(--fondo, #fff); color: var(--acento, #222); cursor: pointer; }
+.copiar > button:hover { border-color: currentColor; }
+.copiar > button svg { display: block; }
+.copiar-aviso { position: fixed; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+@media print { .copiar > button { display: none; } }

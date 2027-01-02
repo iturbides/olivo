@@ -1,0 +1,6 @@
+/* Injerto: volver arriba. Usa los colores de css/estilos.css */
+.arriba { position: fixed; right: 1rem; bottom: 1rem; z-index: 10; width: 2.75rem; height: 2.75rem; padding: .625rem; border: 1px solid currentColor; border-radius: 50%; background: var(--fondo, #fff); color: var(--acento, #222); cursor: pointer; }
+.arriba[hidden] { display: none; }
+.arriba:hover { background: var(--relleno, #eee); }
+.arriba svg { display: block; width: 100%; height: 100%; }
+@media print { .arriba { display: none; } }

@@ -1,0 +1,104 @@
+INJERTO: BUSCADOR
+=================
+
+Para webs hechas con Olivo. Añade una página, /buscar/, que encuentra
+textos de toda la web mientras se escribe, sin distinguir mayúsculas ni
+acentos. Todo ocurre en el navegador del visitante: no necesita servidor
+ni envía nada a ningún sitio.
+
+Qué archivos trae
+-----------------
+
+content/buscar.md            la página, en /buscar/
+templates/buscar.js          reúne los textos de la web
+public/injertos/buscar.css   el aspecto
+public/injertos/buscar.js    filtra mientras escribes
+
+Cómo ponerlo
+------------
+
+1. Abre la carpeta injerto-buscador, la que sale al descomprimir el zip.
+2. Copia todo lo que hay dentro en la carpeta de tu web, la que contiene
+   "content", "templates" y "public". Si te pregunta por esas carpetas,
+   elige combinarlas: no se borra nada de lo que ya tienes.
+3. En una terminal, dentro de la carpeta de tu web, ejecuta:
+   node olivo serve
+4. Abre http://localhost:8080/buscar/ y escribe una palabra que esté en
+   tu web.
+
+Si al copiar te pregunta por reemplazar un archivo y es la primera vez
+que pones este injerto, cancela: ya tienes otro con ese nombre. Pide
+ayuda con el texto del final.
+
+Si no pasa nada, puede que tus plantillas no enlacen los injertos.
+Ocurre en las webs que no vienen de "node olivo init". Se arregla una
+sola vez, con dos líneas:
+https://olivossg.netlify.app/injertos/#preparar
+
+Ajustes
+-------
+
+- La página sale en el menú por la línea "menu" de content/buscar.md.
+  Cambia el número para moverla, o borra la línea para quitarla del
+  menú. La web de "init empty" no tiene menú: enlaza /buscar/ desde
+  donde quieras.
+- La plantilla usa templates/base.js. Si la parte común de tu web está
+  en otro archivo, cambia ese nombre en la línea "import" de
+  templates/buscar.js.
+- Para que una página no salga en los resultados, pon "buscar: no" en
+  sus datos. La portada y la página de error nunca salen.
+- Cada página es un resultado. Si dentro tiene títulos con "id", como
+  <h2 id="horario">Horario</h2>, cada uno es un resultado aparte y el
+  enlace lleva justo ahí.
+- Usa los colores de tu web. Para cambiar lo demás, edita
+  public/injertos/buscar.css.
+- La página del buscador lleva dentro el texto de toda la web. Con
+  cientos de páginas va bien. Con miles pesaría demasiado.
+
+Una casilla en otra página
+--------------------------
+
+Pega esto en cualquier archivo .md, por ejemplo en
+content/blog/index.md. Al pulsar el botón se abre el buscador con los
+resultados:
+
+<form class="buscar" action="/buscar/" role="search">
+<label for="buscar-casilla">Busca una entrada</label>
+<input id="buscar-casilla" type="search" name="q" autocomplete="off">
+<button>Buscar</button>
+</form>
+
+Cómo quitarlo
+-------------
+
+Borra estos archivos de tu web:
+
+content/buscar.md
+templates/buscar.js
+public/injertos/buscar.css
+public/injertos/buscar.js
+LEEME-buscador.txt
+
+Borra también las casillas o los enlaces a /buscar/ que hayas puesto en
+otras páginas.
+
+Pedir ayuda a una IA
+--------------------
+
+Si algo no sale, copia este texto en la IA que uses y adjunta los
+archivos que dice:
+
+Quiero poner el injerto «Buscador» en mi web, hecha con Olivo, un
+generador de sitios estáticos. Lee antes cómo funcionan los injertos en
+estos dos enlaces. Del segundo, solo la sección «Los injertos»:
+
+https://olivossg.netlify.app/injertos/
+https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
+
+Si no puedes abrirlos, dímelo y te copio su contenido. Te adjunto los
+archivos del injerto, con su LEEME-buscador.txt, y de mi web
+templates/base.js y public/css/estilos.css. Dime paso a paso qué tengo
+que hacer, con el texto exacto que debo pegar y en qué archivo. No
+cambies nada de la carpeta olivo/. Lo que me pasa es esto:
+
+(escribe aquí qué has hecho y qué ves)

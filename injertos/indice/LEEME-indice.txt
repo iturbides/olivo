@@ -1,0 +1,84 @@
+INJERTO: ÍNDICE DE CONTENIDOS
+=============================
+
+Para webs hechas con Olivo. En las páginas largas pone, antes del primer
+apartado, una lista con enlaces a todos los títulos. En el móvil empieza
+plegada, para no ocupar la pantalla.
+
+Qué archivos trae
+-----------------
+
+public/injertos/indice.css   el aspecto
+public/injertos/indice.js    crea la lista
+
+Cómo ponerlo
+------------
+
+1. Abre la carpeta injerto-indice, la que sale al descomprimir el zip.
+2. Copia todo lo que hay dentro en la carpeta de tu web, la que contiene
+   "content", "templates" y "public". Si te pregunta por esas carpetas,
+   elige combinarlas: no se borra nada de lo que ya tienes.
+3. En una terminal, dentro de la carpeta de tu web, ejecuta:
+   node olivo serve
+4. Abre una página que tenga al menos tres títulos de apartado, los que
+   en Markdown se escriben con ##.
+
+Si al copiar te pregunta por reemplazar un archivo y es la primera vez
+que pones este injerto, cancela: ya tienes otro con ese nombre. Pide
+ayuda con el texto del final.
+
+Si no pasa nada, puede que tus plantillas no enlacen los injertos.
+Ocurre en las webs que no vienen de "node olivo init". Se arregla una
+sola vez, con dos líneas:
+https://olivossg.netlify.app/injertos/#preparar
+
+Ajustes
+-------
+
+- Sale a partir de tres títulos ##. Para cambiarlo, edita el número de
+  la línea "const MINIMO = 3", en public/injertos/indice.js.
+- Los títulos ### salen debajo del suyo. Los de un nivel menor no salen.
+- En la portada no sale nunca. Para que no salga en otra página, pega
+  esto en cualquier punto de su archivo .md, en una línea aparte:
+  <div class="sin-indice"></div>
+- Si una página ya tenía un índice escrito a mano, quítalo o usa la
+  línea anterior, para no tener dos.
+- Si tu cabecera se queda fija al bajar, puede tapar el título al que
+  saltas. Añade a public/css/estilos.css esta línea, con la altura de tu
+  cabecera: h2, h3 { scroll-margin-top: 5rem; }
+- Usa los colores de tu web. Para cambiar lo demás, edita
+  public/injertos/indice.css.
+
+Cómo quitarlo
+-------------
+
+Borra estos archivos de tu web:
+
+public/injertos/indice.css
+public/injertos/indice.js
+LEEME-indice.txt
+
+Borra también las líneas <div class="sin-indice"></div> que hayas
+puesto, aunque no molestan.
+
+Pedir ayuda a una IA
+--------------------
+
+Si algo no sale, copia este texto en la IA que uses y adjunta los
+archivos que dice:
+
+Quiero poner el injerto «Índice de contenidos» en mi web, hecha con
+Olivo, un generador de sitios estáticos. Lee antes cómo funcionan los
+injertos en estos dos enlaces. Del segundo, solo la sección «Los
+injertos»:
+
+https://olivossg.netlify.app/injertos/
+https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
+
+Si no puedes abrirlos, dímelo y te copio su contenido. Te adjunto los
+archivos del injerto, con su LEEME-indice.txt, y de mi web
+templates/base.js y public/css/estilos.css. Dime paso a paso qué tengo
+que hacer, con el texto exacto que debo pegar y en qué archivo. No
+cambies nada de la carpeta olivo/. Lo que me pasa es esto:
+
+(escribe aquí qué has hecho y qué ves)

@@ -1,0 +1,11 @@
+/* Injerto: ampliar imágenes. El fondo es oscuro en los dos modos, para que
+   destaque la imagen; por eso lleva sus propios colores */
+.ampliar-foto { cursor: zoom-in; }
+.ampliar-foto:focus-visible { outline: 2px solid var(--acento, currentColor); outline-offset: 3px; }
+.ampliar-abierto { overflow: hidden; }
+.ampliar { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; padding: 3.5rem 1rem 1rem; background: #14150f; color: #fff; cursor: zoom-out; }
+.ampliar img { flex: 0 1 auto; width: auto; height: auto; min-height: 0; max-width: 100%; max-height: 100%; margin: 0; object-fit: contain; }
+.ampliar .ampliar-dibujo { flex: 1 1 auto; width: 100%; background: #fff; }
+.ampliar p { flex: none; max-width: 46rem; margin: .75rem 0 0; text-align: center; }
+.ampliar-cerrar { position: absolute; top: .375rem; right: .375rem; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: 2rem/1 Arial, sans-serif; cursor: pointer; }
+.ampliar-cerrar:focus-visible { outline: 2px solid; outline-offset: -4px; }

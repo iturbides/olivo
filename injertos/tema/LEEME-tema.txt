@@ -1,0 +1,112 @@
+INJERTO: CAMBIO DE TEMA
+=======================
+
+Para webs hechas con Olivo. Pone en la cabecera un botón que cambia
+entre modo claro y oscuro, y recuerda la elección de cada visitante.
+Mientras no se pulse, vale el modo que el visitante tenga en su sistema.
+
+Antes de empezar
+----------------
+
+La web creada con "node olivo init" ya lo trae: no tienes que hacer
+nada. En las demás, tu web necesita dos cosas:
+
+1. Una cabecera con la clase "cabecera", por ejemplo
+   <header class="cabecera">, en templates/base.js. Ahí se pone el
+   botón. Si no la encuentra, no sale.
+
+2. Los dos juegos de colores en public/css/estilos.css. El injerto solo
+   apunta qué modo se ha elegido: los colores son de tu diseño. Si no
+   los tienes, usa esto como punto de partida y cambia los colores por
+   los tuyos:
+
+:root {
+  color-scheme: light;
+  --fondo: #ffffff;
+  --texto: #222222;
+  --acento: #55692a;
+}
+:root[data-modo="oscuro"] {
+  color-scheme: dark;
+  --fondo: #171b10;
+  --texto: #e6ead9;
+  --acento: #b3ca70;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-modo="claro"]) {
+    color-scheme: dark;
+    --fondo: #171b10;
+    --texto: #e6ead9;
+    --acento: #b3ca70;
+  }
+}
+body { background: var(--fondo); color: var(--texto); }
+a { color: var(--acento); }
+
+Los colores oscuros van dos veces a propósito: una para cuando se eligen
+con el botón y otra para cuando el sistema del visitante está en oscuro.
+Si tu CSS tiene otros colores escritos directamente, cámbialos por
+var(--fondo), var(--texto) o var(--acento).
+
+Qué archivos trae
+-----------------
+
+public/injertos/modo.css         el aspecto del botón
+public/injertos/modo.inicio.js   crea el botón y recuerda la elección
+
+El nombre "modo.inicio.js" no se puede cambiar por "modo.js": los
+archivos que acaban en ".inicio.js" se cargan antes que la página, y así
+no se ve un destello con los otros colores.
+
+Cómo ponerlo
+------------
+
+1. Abre la carpeta injerto-tema, la que sale al descomprimir el zip.
+2. Copia todo lo que hay dentro en la carpeta de tu web, la que contiene
+   "content", "templates" y "public". Si te pregunta por esas carpetas,
+   elige combinarlas: no se borra nada de lo que ya tienes.
+3. En una terminal, dentro de la carpeta de tu web, ejecuta:
+   node olivo serve
+4. Abre http://localhost:8080 y pulsa el círculo de la cabecera.
+
+Si al copiar te pregunta por reemplazar un archivo y es la primera vez
+que pones este injerto, cancela: ya tienes otro con ese nombre. Pide
+ayuda con el texto del final.
+
+Si no pasa nada, puede que tus plantillas no enlacen los injertos.
+Ocurre en las webs que no vienen de "node olivo init". Se arregla una
+sola vez, con dos líneas:
+https://olivossg.netlify.app/injertos/#preparar
+
+Cómo quitarlo
+-------------
+
+Borra estos archivos de tu web:
+
+public/injertos/modo.css
+public/injertos/modo.inicio.js
+LEEME-tema.txt
+
+La web seguirá el modo del sistema de cada visitante, porque los colores
+son de tu diseño.
+
+Pedir ayuda a una IA
+--------------------
+
+Si algo no sale, copia este texto en la IA que uses y adjunta los
+archivos que dice:
+
+Quiero poner el injerto «Cambio de tema» en mi web, hecha con Olivo, un
+generador de sitios estáticos. Lee antes cómo funcionan los injertos en
+estos dos enlaces. Del segundo, solo la sección «Los injertos»:
+
+https://olivossg.netlify.app/injertos/
+https://raw.githubusercontent.com/iturbides/olivo/main/olivo/IA.md
+
+Si no puedes abrirlos, dímelo y te copio su contenido. Te adjunto los
+archivos del injerto, con su LEEME-tema.txt, y de mi web
+templates/base.js y public/css/estilos.css. Dime paso a paso qué tengo
+que hacer, con el texto exacto que debo pegar y en qué archivo. No
+cambies nada de la carpeta olivo/. Lo que me pasa es esto:
+
+(escribe aquí qué has hecho y qué ves)

@@ -1,0 +1,8 @@
+/* Injerto: buscador. Usa los colores de css/estilos.css */
+.buscar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
+.buscar label { width: 100%; }
+.buscar input { flex: 1; min-width: 0; padding: .6rem .75rem; border: 1px solid var(--suave, currentColor); border-radius: 0; background: var(--fondo, transparent); color: inherit; font: inherit; }
+.buscar button { padding: .6rem 1rem; border: 1px solid var(--acento, currentColor); border-radius: 0; background: var(--acento, transparent); color: var(--fondo, inherit); font: inherit; font-weight: bold; cursor: pointer; }
+.buscar-estado { color: var(--suave, inherit); }
+.buscar-lista small { color: var(--suave, inherit); margin-left: .5rem; }
+.buscar-lista mark { background: none; color: inherit; font-weight: bold; text-decoration: underline; }
