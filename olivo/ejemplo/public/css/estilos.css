@@ -10,7 +10,7 @@
 }
 
 /* Los colores del modo oscuro. Van dos veces, así que cámbialos en los dos sitios:
-   aquí, para cuando se elige con el botón (js/modo.js)... */
+   aquí, para cuando se elige con el botón (injertos/modo.inicio.js)... */
 :root[data-modo="oscuro"] {
   color-scheme: dark;
   --fondo: #171b10;
@@ -76,11 +76,6 @@ hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--linea); }
 .menu { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-left: auto; }
 .menu a { padding: .35rem 0; color: var(--texto); text-decoration: none; }
 .menu a:hover, .menu [aria-current] { color: var(--acento); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
-/* El botón de modo: un círculo a medias. Sin JavaScript no sale, porque no haría nada */
-.modo { display: none; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; padding: .75rem; border: 0; background: none; color: inherit; cursor: pointer; }
-[data-modo] .modo { display: block; }
-.modo::before { content: ""; display: block; height: 100%; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.modo:hover { color: var(--acento); }
 @media (max-width: 36rem) {
   .menu { order: 1; width: 100%; }
 }

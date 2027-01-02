@@ -10,7 +10,6 @@ export default ({ site, pages, title, description, url, content, pagination, ape
   <title>${url === '/' ? site.title : `${title}${pagination?.number > 1 ? `, página ${pagination.number}` : ''} · ${site.title}`}</title>
   <meta name="description" content="${description || site.description || ''}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="/js/modo.js"></script>
   <link rel="stylesheet" href="/css/estilos.css">
   ${site.url ? `<link rel="alternate" type="application/rss+xml" title="${site.title}" href="/feed.xml">` : ''}
   ${injertos()}
@@ -24,7 +23,6 @@ export default ({ site, pages, title, description, url, content, pagination, ape
       ${site.title}
     </a>
     ${menu(pages, url)}
-    <button class="modo" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"></button>
   </header>
   <main id="contenido">
     ${apertura || `<h1>${title}</h1>`}

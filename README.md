@@ -76,7 +76,7 @@ Si ya tienes una web en HTML, o hecha con 11ty, Jekyll o Hugo, no hace falta que
 
 Con 11ty, Jekyll y Hugo puedes darle la web ya generada, el proyecto original o, lo mejor, las dos cosas.
 
-Te devolverá `content/`, `templates/`, `public/` y `site.json`. Ponlos junto a la carpeta `olivo/`, ejecuta `node olivo serve` y compara el resultado con tu web, porque una IA puede equivocarse. La [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-con-una-ia) lo explica paso a paso.
+Te devolverá `content/`, `templates/`, `public/` y `site.json`, con las funciones añadidas, como un cambio de tema o un botón para volver arriba, separadas como [injertos](#injertos) cuando sea posible. Ponlos junto a la carpeta `olivo/`, ejecuta `node olivo serve` y compara el resultado con tu web, porque una IA puede equivocarse. La [guía](https://github.com/iturbides/olivo/blob/main/olivo/GUIA.md#convertir-una-web-con-una-ia) lo explica paso a paso.
 
 Olivo no incluye ninguna IA ni la necesita para funcionar.
 
@@ -142,7 +142,9 @@ export default ({ title, content }) => `
 
 ### Injertos
 
-A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web y que añaden una función. Son tuyos desde ese momento, no se actualizan solos y Olivo no depende de ellos.
+A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web. Son tuyos desde ese momento, no se actualizan solos y Olivo no depende de ellos.
+
+**Un injerto añade una función a la web, no cambia sus plantillas y se puede quitar sin que la web deje de estar completa.** La web de ejemplo trae uno, el botón de modo claro y oscuro.
 
 Su CSS y su JavaScript van en `public/injertos/`, y se enlazan solos en todas las páginas. Para quitar un injerto, borra sus archivos.
 

@@ -1,0 +1,6 @@
+/* Injerto: cambio de tema. El botón es un círculo a medias. Los colores claros y
+   oscuros están en css/estilos.css */
+.modo { display: block; width: 2.75rem; height: 2.75rem; padding: .75rem; border: 0; background: none; color: inherit; cursor: pointer; }
+.modo::before { content: ""; display: block; height: 100%; border: 2px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.modo:hover { color: var(--acento); }
+.cabecera > .modo { margin-right: -.75rem; }

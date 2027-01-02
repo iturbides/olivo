@@ -105,13 +105,27 @@ async function probar(temporal) {
     assert.doesNotMatch(antes, /\/injertos\//);
     fs.writeFileSync(path.join(carpeta, 'prueba.css'), '');
     fs.writeFileSync(path.join(carpeta, 'prueba.js'), '');
+    fs.writeFileSync(path.join(carpeta, 'prueba.inicio.js'), '');
     const con = await portada();
     assert.match(con, /<link rel="stylesheet" href="\/injertos\/prueba\.css">/);
     assert.match(con, /<script src="\/injertos\/prueba\.js" defer><\/script>/);
+    assert.match(con, /<script src="\/injertos\/prueba\.inicio\.js"><\/script>/);
     fs.rmSync(carpeta, { recursive: true });
     assert.strictEqual(await portada(), antes);
   };
+
+  // El botón de modo del ejemplo es un injerto: al borrar sus archivos no queda rastro de él.
+  const conModo = (await generar(nueva)).salida.get('index.html');
+  assert.match(conModo, /<script src="\/injertos\/modo\.inicio\.js"><\/script>/);
+  assert.match(conModo, /<link rel="stylesheet" href="\/injertos\/modo\.css">/);
+  fs.rmSync(path.join(nueva, 'public/injertos/modo.inicio.js'));
+  fs.rmSync(path.join(nueva, 'public/injertos/modo.css'));
   await comprobarInjertos(nueva);
+
+  // injertos.js es el mismo en las dos webs y en las instrucciones para la IA.
+  const texto = (archivo) => fs.readFileSync(path.join(__dirname, '..', archivo), 'utf8').replace(/\r\n/g, '\n');
+  assert.strictEqual(texto('vacia/templates/injertos.js'), texto('ejemplo/templates/injertos.js'));
+  assert(texto('IA.md').includes(texto('ejemplo/templates/injertos.js')));
 
   // El diseño de ejemplo no depende de sus textos: funciona al cambiarlos por otros.
   fs.rmSync(path.join(nueva, 'content'), { recursive: true });

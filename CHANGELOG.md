@@ -2,6 +2,16 @@
 
 Olivo solo cambia cuando es imprescindible, así que esta lista debería crecer despacio.
 
+## 0.4.0
+
+El botón de modo claro y oscuro de la web de ejemplo es ahora un [injerto](https://olivossg.netlify.app/injertos/): para quitarlo basta con borrar sus dos archivos de `public/injertos/`. Los colores siguen en `public/css/estilos.css`.
+
+Los injertos que tienen que cargarse antes que la página acaban en `.inicio.js`. De eso se encarga `templates/injertos.js`.
+
+Las instrucciones para convertir una web con una IA explican qué es un injerto, y le piden que separe así las funciones añadidas.
+
+El código que genera las webs no cambia, así que no hace falta actualizar las que ya tengas. Para usar injertos `.inicio.js` en una de ellas, copia `olivo/ejemplo/templates/injertos.js` de esta versión en su carpeta `templates/`.
+
 ## 0.3.0
 
 Las webs nuevas vienen preparadas para los [injertos](https://olivossg.netlify.app/injertos/): unos pocos archivos que copias en tu web y que añaden una función, como un buscador. `node olivo init` y `node olivo init empty` crean la carpeta `public/injertos/`, y lo que pongas en ella se enlaza solo.

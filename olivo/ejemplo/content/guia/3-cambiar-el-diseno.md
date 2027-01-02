@@ -22,12 +22,7 @@ Olivo elige `page`, `post`, `list` o `tag` según el sitio de cada página. Las 
 
 La web empieza con el modo del sistema de cada visitante. El botón de la cabecera lo cambia, y el navegador recuerda la elección. Es el único JavaScript de la web.
 
-Para quitarlo:
-
-1. Borra `public/js/modo.js`.
-2. En `templates/base.js`, borra la línea `<script src="/js/modo.js"></script>` y la que empieza por `<button class="modo"`.
-
-La web seguirá adaptándose al modo del sistema.
+El botón es un injerto: una función añadida que se puede quitar. Si no lo quieres, borra `modo.inicio.js` y `modo.css` de `public/injertos/`. La web seguirá adaptándose al modo del sistema, porque los colores claros y oscuros están en `public/css/estilos.css`.
 
 ## Añadir una función con un injerto
 

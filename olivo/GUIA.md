@@ -95,6 +95,7 @@ Ten en cuenta que:
 - La IA puede equivocarse. Revisa sobre todo que no falte texto y que funcionen los enlaces.
 - Si tu web es grande, pídele que vaya por partes.
 - Lo que necesita un servidor, como un buscador propio o un formulario con PHP, no se convierte.
+- Las funciones añadidas, como un botón para cambiar de tema o para volver arriba, las deja como [injertos](#poner-un-injerto) cuando puede separarlas sin que cambie nada. Al final te dice cuáles lo son y cuáles no.
 - Las direcciones como `/contacto.html` se conservan. Las que acaban en `.php` o llevan `?` no, y la IA debe darte la lista.
 
 ### Si tu web está hecha con 11ty, Jekyll o Hugo
@@ -174,7 +175,7 @@ Añade `menu: 1` a sus datos. El número es su lugar en el menú. Si borras la p
 
 ### Quitar el botón de modo claro y oscuro
 
-Es el único JavaScript de la web de ejemplo. Borra `public/js/modo.js` y, en `templates/base.js`, la línea `<script src="/js/modo.js"></script>` y la que empieza por `<button class="modo"`. La web seguirá adaptándose al modo del sistema de cada visitante.
+Es el único JavaScript de la web de ejemplo, y es un [injerto](#poner-un-injerto). Borra `modo.inicio.js` y `modo.css` de `public/injertos/`. La web seguirá adaptándose al modo del sistema de cada visitante, porque los colores claros y oscuros están en `public/css/estilos.css`.
 
 ### Crear una entrada
 
@@ -228,14 +229,14 @@ Pon `collection: blog` en los datos de `content/index.md`.
 
 ### Poner un injerto
 
-A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web y que añaden una función. En la [web de Olivo](https://olivossg.netlify.app/injertos/) hay un buscador para descargar.
+A un olivo no se le puede instalar un plugin, pero sí poner un injerto: unos pocos archivos que copias en tu web. **Un injerto añade una función a la web, no cambia sus plantillas y se puede quitar sin que la web deje de estar completa.** El botón de modo claro y oscuro de la web de ejemplo es uno, y en la [web de Olivo](https://olivossg.netlify.app/injertos/) hay un buscador para descargar.
 
 1. Copia los archivos del injerto en tu web, cada uno en su carpeta. Su CSS y su JavaScript van en `public/injertos/`. Si necesita una plantilla o una página, van en `templates/` y `content/`.
 2. Recarga con F5. Todos los `.css` y `.js` de `public/injertos/` se enlazan solos en todas las páginas.
 
-Para quitarlo, borra esos archivos. Para crear uno, basta con guardar ahí un `.css` o un `.js`.
+Para quitarlo, borra esos archivos. Para crear uno, basta con guardar ahí un `.css` o un `.js`. El JavaScript se ejecuta cuando la página ya se ha leído. Si tiene que hacerlo antes, como el del botón de modo, para que no se vea un destello con los otros colores, acaba su nombre en `.inicio.js`.
 
-De enlazarlos se encarga `templates/injertos.js`, que viene en las dos webs que crea `init`. Si la tuya es anterior a la versión 0.3.0, o la has hecho a mano:
+De enlazarlos se encarga `templates/injertos.js`, que viene en las dos webs que crea `init`. Si la tuya no lo tiene, porque la has hecho a mano o es antigua:
 
 1. Copia `olivo/vacia/templates/injertos.js` en `templates/`.
 2. Añade esta línea al principio de `templates/base.js`, o de la plantilla que tenga tu `<head>`:
